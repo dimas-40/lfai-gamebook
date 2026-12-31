@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09121e">
+<title>LFAI Ghost · 19줄 해설 바둑</title>
+<meta name="description" content="디지털 배우와 바둑판, 수학 공책, 영어 문장 카드를 함께 바꾸는 세 가지 짧은 수업.">
+<link rel="manifest" href="../manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="../lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="../lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="../lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="../lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="../lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="../lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="../lfai-icons/apple-touch-icon.png?v=lfai29">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body class="pair">
+<header><a class="brand" href="../"><img src="../favicon.svg" alt="" width="36" height="36">LFAI <strong>Ghost</strong></a>
+<a href="./#go">단수 연습</a><a href="../go.html">3D 본편 ↗</a></header>
+<main>
+<nav aria-label="백돌을 둘 상대">
+  <button id="local">바로 두는 AI</button>
+  <button id="personal">내 에이전트</button>
+</nav>
+<div class="lesson">
+ <div class="lead">
+  <h1>한 수씩, 해설 바둑</h1>
+  <p id="subtitle"></p>
+ </div>
+ <div class="work">
+  <div class="go" id="stage" role="group" aria-label="19줄 바둑판"></div>
+  <div class="meta"><span id="status" role="status"></span><button id="undo">↶ 무르기</button></div>
+  <div id="actions"><button id="commit" class="primary" disabled>흑돌 놓기</button><button id="pass">패스</button><button id="export">기보 저장</button></div>
+ </div>
+ <section aria-label="매 수 해설">
+  <div class="guide">
+   <span class="tutor"><img src="../assets/ghost/portrait.webp" alt=""></span>
+   <div><b id="point">내가 흑 · 19 × 19</b><button id="listen">안내 듣기</button>
+   <p id="speech" aria-live="polite"></p><div id="facts"></div><p id="ref"></p></div>
+  </div>
+  <div id="exchange" hidden>
+   <button id="copy">① 판 복사</button>
+   <details><summary>에이전트에게 보낼 내용</summary><textarea id="prompt" readonly aria-label="복사할 판"></textarea></details>
+   <label for="reply">② 공식 앱에 붙여 넣고 받은 JSON 한 줄</label>
+   <textarea id="reply" rows="2" autocomplete="off" maxlength="1200" spellcheck="false" placeholder="여기에 답을 붙여 넣으세요"></textarea>
+   <button id="accept">③ 확인하고 백돌 놓기</button>
+  </div>
+  <p id="feedback" role="alert"></p>
+  <small>배우 녹음과 기기 음성으로 읽는 규칙 해설입니다.</small>
+  <details id="history"><summary>해설 기록</summary><ol id="notes"></ol></details>
+ </section>
+</div>
+</main>
+<footer><span>면적 계가 · 덤 6.5집 · 연속 패스 시 종료 · 사석 별도 판정 없음</span><button id="reset">새 대국</button></footer>
+<dialog id="confirm"><p>현재 판을 지우고 새로 둘까요?</p><form method="dialog"><button>취소</button><button value="yes">새로 두기</button></form></dialog>
+<script type="module" src="pair.js"></script>
+</body></html>

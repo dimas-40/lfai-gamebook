@@ -1,3 +1,4 @@
+import { explain } from './position-notes.js';
 // PARKSY GO — 부팅·그래프·대국 컨트롤러
 import { ACESFilmicToneMapping, PCFShadowMap, Vector3 } from "three";
 import { createGraph } from "./graph.js";
@@ -1703,6 +1704,10 @@ function afterMove() {
   if (state.story) {
     if (checkStoryGoal()) return;
   }
+  const note = explain(e);
+  if (!state.story && note && state.voiceOn && document.getElementById('commentary').open) {
+    speak(note.text);
+  }
   if (!e.gameOver) setTimeout(() => maybeAI(), 140);
 }
 
@@ -1986,6 +1991,9 @@ function renderMatchHUD() {
 }
 
 function updateUI() {
+  const current = state.engine && explain(state.engine);
+  document.getElementById('note').textContent=current ?
+    [current.title,current.text,current.facts,current.reference].filter(Boolean).join(' · ') : '첫 수를 두면 이곳에 설명이 나옵니다.';
   const e = state.engine;
   els.turnDot.className = `dot ${e.turn === WHITE ? "white" : "black"}`;
   els.turnText.textContent = e.gameOver

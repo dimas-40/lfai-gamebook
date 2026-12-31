@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09121e">
+<title>LFAI Ghost · 한 수씩 배우는 수업</title>
+<meta name="description" content="디지털 배우와 바둑판, 수학 공책, 영어 문장 카드를 함께 바꾸는 세 가지 짧은 수업.">
+<link rel="manifest" href="../manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="../lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="../lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="../lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="../lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="../lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="../lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="../lfai-icons/apple-touch-icon.png?v=lfai29">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="36" height="36">LFAI <strong>Ghost</strong></a>
+ <a href="../go.html">바둑 본편 ↗</a>
+</header>
+<main>
+ <nav aria-label="과목">
+  <button data-subject="go" aria-pressed="true">바둑</button>
+  <button data-subject="math" aria-pressed="false">수학</button>
+  <button data-subject="english" aria-pressed="false">영어</button>
+ </nav>
+ <div class="lesson">
+  <div class="lead">
+   <p class="label" id="unit">01 / 03</p>
+   <h1 id="title">단수에서 벗어나기</h1>
+   <p id="subtitle">나는 흑돌, 상대는 백돌로 둡니다.</p>
+  </div>
+  <div class="work">
+   <div id="stage" role="group" aria-label="수업"></div>
+   <div class="meta"><span id="status"></span><button id="reset">↺ 처음부터</button></div>
+  </div>
+  <section aria-label="일대일 수업">
+   <div class="guide">
+    <span class="tutor"><img src="../assets/ghost/portrait.webp" alt=""></span>
+    <div><b>개인 수업</b> <button id="listen">안내 듣기</button><p id="speech" role="status"></p></div>
+   </div>
+   <div id="actions"></div>
+  </section>
+ </div>
+ <noscript>이 체험은 자바스크립트를 켜야 작동합니다.</noscript>
+</main>
+<footer><span>체험판 · 미리 쓴 대사와 과목별 규칙으로 작동합니다.</span><a href="https://github.com/dimas-40/lfai-ghost/blob/main/docs/LFAI-GHOST.md">기획 문서 ↗</a></footer>
+<script type="module" src="lesson.js"></script>
+</body>
+</html>

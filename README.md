@@ -1,9 +1,17 @@
-# PARKSY GO
+# LFAI Ghost
 
-온톨로지 그래프로 바둑판을 펴고, WebGPU(또는 WebGL2 폴백)로 그리며 두는 바둑 엔진입니다.
+내 에이전트와 한 수씩 주고받는 일대일 수업. 첫 과목은 바둑이며 수학과 영어는 짧은 실습으로 제공한다.
 
-- 라이브: **https://dimas-40.github.io/go/**
-- 원본 런타임 참고: `dimas-40/lfai-webgl` (그래프 런타임·three r186 벤더링을 이 저장소에 맞게 이식)
+[홈](https://dimas-40.github.io/lfai-ghost/) · [바로 두는 19줄 대국](https://dimas-40.github.io/lfai-ghost/lesson/pair.html?auto=1) · [내 에이전트와 대국](https://dimas-40.github.io/lfai-ghost/lesson/pair.html) · [개인 수업](https://dimas-40.github.io/lfai-ghost/lesson/) · [3D 본편](https://dimas-40.github.io/lfai-ghost/go.html)
+
+- **내 에이전트**에서 본인의 Codex나 Claude에 판을 직접 건네고 받은 한 수를 적용한다. 계정과 비밀번호를 받지 않는다. 프로그램에서 구독 세션을 자동 호출하지 않는다.
+- **바로 두는 AI**는 기기의 경량 엔진이 응수한다. 개인 수업의 설명은 과목별 규칙, 미리 작성한 문장과 합성 음성을 사용한다.
+- 홈과 수업은 MXCM과 같은 디지털 배우를 불러온다. 개발용 로컬 서버에서 같은 출처에 `/lfai-webgl/stage/`가 없는 경우 배우의 첫 화면으로 대체한다. 수업과 대국은 계속 사용할 수 있다.
+- [제품 구상 · 자료 검토 · 구현 범위](docs/LFAI-GHOST.md)
+
+## PARKSY GO · 기존 바둑 본편
+
+온톨로지 그래프로 바둑판을 펴고 WebGPU 또는 WebGL2로 그린다. 기존 소스의 진입점은 `go.html`이다.
 
 ## 지금 동작하는 것 (실측)
 
@@ -17,7 +25,7 @@
 
 ## 검증 상태
 
-- 엔진 단위 테스트 11개 통과: `node --test tests/go-engine.test.mjs`
+- 엔진과 수업 규칙 16개 테스트 통과. `npm test`로 재검증한다.
 - 헤드리스 Chrome(WebGPU/SwiftShader)에서는 Dawn readback이 `Instance dropped`로 실패하는 환경 버그를 실측. **headed Chrome(Xvfb)에서는 WebGPU 컴퓨트·영향도·착수·AI가 정상**, 콘솔 오류 0.
 - WebGL2 폴백(`?gl=1`)은 영향도용 WebGPU 컴퓨트를 별도 장치로 연다.
 - 실기기(S25 Ultra Adreno 830) 브라우저 실측은 아직 하지 않았습니다.
@@ -37,7 +45,7 @@ GitHub Pages는 `.github/workflows/pages.yml`이 `main` 푸시마다 배포합�
 
 ## 정직한 표기
 
-- 브라우저에는 네이티브 Vulkan 로더가 없습니다. WebGPU는 Android/Linux에서 **Dawn을 거쳐 Vulkan**을 사용하고, Windows는 D3D12, macOS는 Metal입니다. 이 저장소는 WebGPU 위에서 동작하며 Vulkan API를 직접 호출하지 않습니다.
+- 브라우저의 WebGPU가 하위 그래픽 API를 선택한다. 플랫폼 기반 백엔드 표기는 추정치이며 네이티브 Vulkan 로더를 직접 호출하지 않는다.
 - AI는 KataGo가 아닙니다. 현재는 플레이아웃 기반의 약한 엔진이며, KataGo 연동은 별도 계획입니다.
 - 영향도는 시각화용 근사치이며 형세 판정의 정본이 아닙니다.
 

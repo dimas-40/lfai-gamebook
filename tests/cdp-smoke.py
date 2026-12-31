@@ -61,7 +61,7 @@ def main():
     send("Page.enable")
     send("Network.enable")
     send("Network.setCacheDisabled", {"cacheDisabled": True})
-    send("Page.navigate", {"url": os.environ.get("GO_URL", "http://127.0.0.1:8891/?gl=1&v=smoke")})
+    send("Page.navigate", {"url": os.environ.get("GO_URL", "http://127.0.0.1:8891/go.html?gl=1&v=smoke")})
     time.sleep(1)
 
     def ev(expr):

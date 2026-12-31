@@ -1,307 +1,66 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>귀신의 한 수 — PARKSY GO</title>
-  <meta name="description" content="귀신 선생과 함께 두는 3D 바둑. WebGPU 온톨로지 그래프, 미래 시뮬레이션, 정석·활로·연결 레슨.">
-  <meta name="theme-color" content="#05070a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%232bd6b0' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23e0b070'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=20261127n">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three/build/three.webgpu.js",
-        "three/webgpu": "./vendor/three/build/three.webgpu.js",
-        "three/tsl": "./vendor/three/build/three.tsl.js",
-        "three/addons/": "./vendor/three/examples/jsm/"
-      }
-    }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051715">
+<title>LFAI Ghost · 내 에이전트와 한 수씩</title>
+<meta name="description" content="내 에이전트와 한 화면에서 주고받는 일대일 수업. 바둑을 두고, 식을 풀고, 영어로 주문해 보세요.">
+<link rel="manifest" href="manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="lfai-icons/apple-touch-icon.png?v=lfai29">
+<link rel="stylesheet" href="assets/ghost/home.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three/build/three.webgpu.js","three/webgpu":"./vendor/three/build/three.webgpu.js","three/tsl":"./vendor/three/build/three.tsl.js","three/addons/":"./vendor/three/examples/jsm/"}}
+</script>
 </head>
-<body class="title-mode">
-  <div id="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="mark">碁</span>
-        <div class="brand-text">
-          <h1>귀신의 한 수</h1>
-          <p>PARKSY GO · STORY BADUK · WEBGPU</p>
-        </div>
-      </div>
-      <div class="hud">
-        <span id="backendBadge" class="chip">부팅 중</span>
-        <span id="adapterBadge" class="chip dim">GPU 확인 중</span>
-        <span id="fpsBadge" class="chip dim">-- FPS</span>
-        <button id="voiceToggleBtn" class="chip chip-btn" type="button" aria-pressed="true">음성 ON</button>
-        <button id="micBtn" class="chip chip-btn" type="button" aria-pressed="false" title="말로 두기">말하기</button>
-        <button id="titleBtn" class="chip chip-btn" type="button">타이틀</button>
-      </div>
-    </header>
-
-    <main class="layout">
-      <aside class="panel left">
-        <section class="card dashboard-card">
-          <h2>대시보드</h2>
-          <div class="dash-stage" aria-hidden="true">
-            <span class="dash-stone black"></span>
-            <span class="dash-stone white"></span>
-          </div>
-          <div class="dash-caption">
-            <span>흑 <b id="dashBlack">0</b></span>
-            <em>묵의 대국</em>
-            <span>백 <b id="dashWhite">0</b></span>
-          </div>
-          <div class="turn-row">
-            <span id="turnDot" class="dot black"></span>
-            <strong id="turnText">흑 차례</strong>
-            <span id="moveNo" class="muted">0수</span>
-          </div>
-          <div id="scoreBox" class="score-box"></div>
-          <div id="aiStatus" class="muted"></div>
-        </section>
-
-        <section class="card">
-          <h2>이야기</h2>
-          <button id="askBtn" class="btn">묻는다 · 귀신의 힌트</button>
-          <button id="futureBtn" class="btn toggle" aria-pressed="false">본다 · 미래 시뮬레이션</button>
-          <p class="mini-note">미래 보기가 켜지면 빈 교점을 눌러 상상해 보세요. 다시 누르면 둘 수 있습니다.</p>
-        </section>
-
-        <section class="card">
-          <h2>대국</h2>
-          <label class="row"><span>판 크기</span>
-            <select id="sizeSelect">
-              <option value="19" selected>19 × 19</option>
-              <option value="13">13 × 13</option>
-              <option value="9">9 × 9</option>
-            </select>
-          </label>
-          <label class="row"><span>내 돌</span>
-            <select id="humanSelect">
-              <option value="1" selected>흑</option>
-              <option value="2">백</option>
-            </select>
-          </label>
-          <label class="row"><span>모드</span>
-            <select id="modeSelect">
-              <option value="ai" selected>사람 vs AI</option>
-              <option value="local">사람 vs 사람</option>
-            </select>
-          </label>
-          <label class="row"><span>AI 기력</span>
-            <select id="levelSelect">
-              <option value="easy">쉬움</option>
-              <option value="normal" selected>보통</option>
-              <option value="strong">강함</option>
-              <option value="max">최대</option>
-            </select>
-          </label>
-          <label class="row"><span>덤</span>
-            <input id="komiInput" type="number" min="0" max="15" step="0.5" value="6.5">
-          </label>
-          <label class="row"><span>계가</span>
-            <select id="scoreSelect">
-              <option value="area" selected>중국식 (면적)</option>
-              <option value="territory">일본식 (집+따냄)</option>
-            </select>
-          </label>
-          <button id="newGameBtn" class="btn primary">새 대국</button>
-        </section>
-
-        <section class="card">
-          <h2>조작</h2>
-          <div class="btn-grid">
-            <button id="passBtn" class="btn">패스</button>
-            <button id="undoBtn" class="btn">무르기</button>
-            <button id="resignBtn" class="btn danger">기권</button>
-            <button id="fitBtn" class="btn">화면 맞춤</button>
-          </div>
-          <button id="influenceBtn" class="btn toggle" aria-pressed="false">영향도 보기</button>
-          <button id="territoryBtn" class="btn toggle" aria-pressed="false">집 표시</button>
-          <div class="file-row">
-            <button id="exportBtn" class="btn small">SGF 내보내기</button>
-            <label class="btn small file">SGF 불러오기
-              <input id="importInput" type="file" accept=".sgf,application/x-go-sgf,text/plain" hidden>
-            </label>
-          </div>
-        </section>
-
-      </aside>
-
-      <section class="board-wrap">
-        <div id="graph" class="graph"></div>
-        <svg id="boardOverlay" class="board-overlay" aria-hidden="true"></svg>
-        <div class="board-frame" aria-hidden="true"></div>
-        <div id="boardStatus" class="board-status">호선 · 19줄 · 0수</div>
-        <div class="stage-rail" role="group" aria-label="그래프 보기">
-          <button class="stage-btn" type="button" data-view="board">판</button>
-          <button class="stage-btn is-on" type="button" data-view="overlay">겹침</button>
-          <button class="stage-btn" type="button" data-view="graph">그래프</button>
-          <span class="stage-sep" aria-hidden="true"></span>
-          <button id="kifuToggleBtn" class="stage-btn" type="button" aria-pressed="false">기보</button>
-          <button id="focusBtn" class="stage-btn" type="button" aria-pressed="false">몰입</button>
-        </div>
-        <div id="kifuFloatPanel" class="kifu-float hidden" aria-label="기보 그래프">
-          <div class="kifu-float-head"><span>기보 · 온톨로지</span><b id="kifuFloatStatus"></b></div>
-          <svg id="kifuFloat" class="kifu-svg" role="img" aria-label="수순 기보 그래프"></svg>
-        </div>
-        <div id="placePanel" class="place-panel hidden" role="group" aria-label="착수 확인">
-          <span id="placeStone" class="place-stone black" aria-hidden="true"></span>
-          <div class="place-meta">
-            <small>착수 위치</small>
-            <b id="placeCoord">—</b>
-          </div>
-          <div class="place-actions">
-            <button id="placeConfirmBtn" class="btn primary small" type="button">착수</button>
-            <button id="placeCancelBtn" class="btn small" type="button">취소</button>
-          </div>
-        </div>
-        <div class="match-hud" id="matchHud" aria-hidden="true">
-          <div class="player-plate black" id="blackPlate">
-            <span class="p-stone black"></span>
-            <div class="p-meta"><small id="blackName">흑</small><b id="blackCaptures">0</b></div>
-          </div>
-          <div class="turn-medallion">
-            <span class="medallion-stone black" id="medallionStone"></span>
-            <em id="medallionText">착수</em>
-          </div>
-          <div class="player-plate white" id="whitePlate">
-            <div class="p-meta"><small id="whiteName">백</small><b id="whiteCaptures">0</b></div>
-            <span class="p-stone white"></span>
-          </div>
-        </div>
-        <div id="bootOverlay" class="boot">
-          <div class="boot-inner">
-            <span class="spinner"></span>
-            <p id="bootText">WebGPU 장치를 여는 중…</p>
-          </div>
-        </div>
-        <div id="banner" class="banner hidden"></div>
-        <div class="board-hint">교점 클릭 = 자리 고르기 · 착수 버튼/Enter = 두기 · 돌 클릭 = 돌집단 · 드래그 = 회전</div>
-      </section>
-
-      <aside class="panel right">
-        <nav class="right-tabs" aria-label="분석 탭">
-          <button class="right-tab is-on" type="button" data-tab="onto">온톨로지</button>
-          <button class="right-tab" type="button" data-tab="kifu">기보</button>
-          <button class="right-tab" type="button" data-tab="ai">AI</button>
-        </nav>
-        <div class="right-pane is-on" data-pane="onto">
-          <section class="card kifu-card">
-            <h2>기보 · 그래프</h2>
-            <svg id="kifuGraph" class="kifu-svg" role="img" aria-label="수순 기보 그래프"></svg>
-            <div id="kifuStatus" class="kifu-status"></div>
-          </section>
-          <section class="card">
-            <h2>온톨로지</h2>
-            <div id="ontologyFacts" class="facts"></div>
-          </section>
-          <section class="card">
-            <h2>집단 · 활로</h2>
-            <div id="groupFacts" class="facts muted">돌을 클릭하세요.</div>
-          </section>
-        </div>
-        <div class="right-pane" data-pane="kifu">
-          <section class="card kifu-db-card">
-            <h2>기보 데이터베이스 · 온톨로지</h2>
-            <div id="kifuDbCats" class="kdb-cats"></div>
-            <div id="kifuDbList" class="kdb-list"></div>
-            <div id="kifuDbDetail" class="kdb-detail muted">기보를 고르면 판 위에 착수 형태로 겹쳐 보여 줍니다.</div>
-          </section>
-          <section class="card">
-            <h2>대국 기록</h2>
-            <ol id="moveLog" class="moves"></ol>
-          </section>
-        </div>
-        <div class="right-pane" data-pane="ai">
-          <section class="card">
-            <h2>AI 후보</h2>
-            <div id="aiFacts" class="facts muted">사람 차례입니다.</div>
-          </section>
-          <section class="card">
-            <h2>GPU</h2>
-            <div id="gpuFacts" class="facts"></div>
-          </section>
-        </div>
-      </aside>
-    </main>
-
-    <footer class="footer">
-      <span>귀신의 한 수 · 바둑 규칙 엔진 + SGF + 미래 시뮬레이션</span>
-      <span>WebGPU는 Android/Linux에서 Dawn을 거쳐 Vulkan을 씁니다.</span>
-    </footer>
+<body>
+<header class="frame">
+  <a class="brand" href="./" aria-label="LFAI Ghost 홈"><span id="seal"><img src="favicon.svg" alt="" width="48" height="48"></span>LFAI <em>Ghost</em></a>
+  <nav><button id="about">안내</button><a href="lesson/pair.html">내 에이전트</a><a href="go.html">바둑 본편 <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main class="frame">
+  <div class="headline">
+    <div class="overline"><i></i> GHOST TUTOR</div>
+    <h1>내 에이전트와<br><em>한 수씩.</em></h1>
   </div>
-
-  <!-- 게임 HUD -->
-  <div id="storyHud" class="story-hud hidden">
-    <div class="story-chapter" id="storyChapter">제1장 · 빈 판</div>
-    <div class="story-goal"><span>목표</span><b id="storyGoal"></b></div>
-    <button id="scenarioToggleBtn" class="chip chip-btn" type="button" aria-pressed="true">정석</button>
-    <button id="storyExitBtn" class="chip chip-btn" type="button">나가기</button>
+  <div class="theatre">
+    <button id="world" type="button" aria-label="배우의 설명 듣기. 좌우로 회전, 두 손가락으로 확대, 두 번 누르면 원위치."><span id="artist"><img src="assets/ghost/portrait.webp" alt=""></span></button>
+    <div class="tip" aria-hidden="true"><svg viewBox="0 0 32 22"><path d="M6 16C-6 9 7 5 15 5s15 2 15 6c0 3-5 6-14 6m4-4-5 4 5 4"/></svg>배우 회전 · 두 손가락 확대</div>
   </div>
-
-  <aside id="scenarioPanel" class="scenario-panel hidden" aria-label="정석 시나리오 그래프">
-    <div class="scenario-head">
-      <span>정석 시나리오 · <b id="scenarioTitle"></b></span>
-      <button id="scenarioCloseBtn" class="scenario-close" type="button" aria-label="닫기">×</button>
+  <div class="choice">
+    <div role="group" aria-label="수업 고르기" id="subjects">
+      <button data-key="go" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="6" fill="currentColor" stroke="none"/><path d="M17 9a6 6 0 1 1-8 8"/></svg>바둑</button>
+      <button data-key="math" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 6h8M6 2v8m9-4h7M3 15l6 6m0-6-6 6m12-3h7m-7 4h7"/></svg>수학</button>
+      <button data-key="english" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 19 7 4l6 15M3 14h8m11 5v-8m0 4.1a3.8 4.2 0 1 1-7.6 0 3.8 4.2 0 0 1 7.6 0z"/></svg>영어</button>
     </div>
-    <svg id="scenarioGraph" class="kifu-svg scenario-svg" role="img" aria-label="티칭 정석 시나리오 그래프"></svg>
-    <div id="scenarioSteps" class="scenario-steps"></div>
-  </aside>
-
-  <aside id="ghostPanel" class="ghost-panel hidden" aria-live="polite">
-    <div class="ghost-avatar">墨</div>
-    <div class="ghost-body">
-      <div class="ghost-name">묵 · 귀신 선생</div>
-      <p id="ghostText"></p>
-      <div class="ghost-actions">
-        <button id="ghostNextBtn" class="btn small" type="button">계속</button>
-        <button id="ghostCloseBtn" class="btn small" type="button">닫기</button>
-      </div>
-    </div>
-  </aside>
-
-  <div id="futurePanel" class="future-panel hidden">
-    <div class="future-head">본다 <span id="futureRank"></span></div>
-    <div id="futureLine" class="future-line"></div>
-    <div id="futureScore" class="future-score"></div>
-    <div class="future-actions">
-      <button id="futurePlayBtn" class="btn primary small" type="button">여기에 둔다</button>
-      <button id="futureCancelBtn" class="btn small" type="button">취소</button>
-    </div>
+    <p id="quote" role="status">먼저 흑돌을 두세요. 한 수씩 주고받으면서 제가 옆에서 설명할게요.</p>
+    <div class="ctas"><a id="start" href="lesson/pair.html?auto=1"><span>19줄 대국</span><svg viewBox="0 0 26 24"><path d="M2 12h21m-8-8 8 8-8 8"/></svg></a><button class="narrate" id="listen" aria-pressed="false">안내 듣기</button></div>
   </div>
-
-  <!-- 타이틀 -->
-  <div id="titleScreen" class="title-screen hidden">
-    <div class="title-fog"></div>
-    <div class="title-inner">
-      <p class="title-kicker">PARKSY GO · STORY BADUK</p>
-      <h1>귀신의<br><span>한 수</span></h1>
-      <p class="title-tagline">바둑을 두다, 귀신에게 묻다.</p>
-      <div class="title-actions">
-        <button id="startStoryBtn" class="btn primary big" type="button">이야기 시작</button>
-        <button id="continueBtn" class="btn big" type="button">이어하기</button>
-        <button id="startFreeBtn" class="btn big" type="button">자유 대국</button>
-      </div>
-      <p class="title-note">WebGPU · 실시간 영향도 · 미래 시뮬레이션 · 온톨로지 361/684</p>
-    </div>
-  </div>
-
-  <!-- 장면 결과 -->
-  <div id="storyComplete" class="modal hidden">
-    <div class="modal-card">
-      <p id="completeKicker" class="modal-kicker"></p>
-      <h2 id="completeTitle"></h2>
-      <p id="completeText"></p>
-      <div class="modal-actions">
-        <button id="completeNextBtn" class="btn primary" type="button">다음 장면</button>
-        <button id="completeRetryBtn" class="btn" type="button">다시 도전</button>
-        <button id="completeTitleBtn" class="btn" type="button">타이틀로</button>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="./src/main.js?v=20261127n"></script>
+</main>
+<footer class="frame">
+  <div class="folio"><span id="number">01</span><span class="bar"></span><span id="lesson">단수에서 벗어나기</span></div>
+  <div class="controls"><span id="engine"></span><button id="pause" aria-label="움직임 멈추기"><span aria-hidden="true"></span></button></div>
+</footer>
+<dialog id="info" aria-labelledby="guideTitle">
+  <form method="dialog"><button aria-label="안내 닫기" autofocus>×</button></form>
+  <div class="overline"><i></i> LFAI GHOST</div>
+  <h2 id="guideTitle">한 화면을 함께 씁니다.</h2>
+  <p>배우의 설명을 듣고 직접 답해 보세요. 바둑은 19줄로 두고, 수학과 영어는 한 문제씩 짧게 연습합니다.</p>
+  <a href="lesson/#go"><b>바둑</b> 단수에서 벗어나기 <span>→</span></a>
+  <a href="lesson/#math"><b>수학</b> 식을 풀고 검산하기 <span>→</span></a>
+  <a href="lesson/#english"><b>영어</b> 카페에서 주문 고치기 <span>→</span></a>
+  <a href="lesson/pair.html"><b>내 에이전트</b> 19줄 바둑 주고받기 <span>→</span></a>
+  <p>한 판을 끝까지 두려면 <a href="go.html">바둑 본편</a>을 여세요. 판 크기와 AI 난이도를 고를 수 있습니다.</p>
+  <small>혼자 하는 체험판입니다. 기본 수업은 과목별 규칙과 미리 쓴 대사를 사용하며 마이크나 로그인이 필요 없습니다.</small>
+</dialog>
+<script type="module" src="assets/ghost/home.js"></script>
 </body>
 </html>
