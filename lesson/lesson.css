@@ -105,3 +105,5 @@ textarea{display:block;width:100%;resize:vertical;font:14px/1.4 monospace;backgr
 #feedback,#ref{color:#ffd090;font-size:15px;margin-top:5px;overflow-wrap:anywhere}
 .pair #reset{flex:none}
 @media(max-width:800px){.pair main{padding-top:8px}.pair .lesson{margin-top:10px}.pair h1{display:none}.pair .guide{padding-top:6px}.pair section{min-width:0}.pair #speech{font-size:15px}.pair #subtitle{font-size:14px;text-align:center}.pair .tutor{width:74px;height:108px}.pair #listen{padding:0 7px}}
+
+.cell.padFocus{outline:3px solid #003c7a;outline-offset:-2px}

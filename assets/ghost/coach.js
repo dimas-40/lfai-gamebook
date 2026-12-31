@@ -3,7 +3,7 @@ import { articulation } from './diction.js';
 import { lines } from './lines.js';
 
 const channels=['jawOpen','mouthFunnel','mouthStretch_L','mouthStretch_R','mouthPress_L','mouthPress_R','mouthSmile_L','mouthSmile_R','browInnerUp_L','browInnerUp_R'];
-const actions={go:'present', math:'offer', english:'welcome', save:'agree', retry:'wonder', fixed:'agree', pair:'welcome'};
+const actions={go:'present', math:'offer', english:'welcome', save:'agree', retry:'wonder', fixed:'agree', pair:'welcome', arena:'welcome', won:'bow', lost:'agree',wallShot:'wonder',getPoint:'agree',vs:'offer',doubles:'offer',rally:'wonder'};
 export function createCoach(node,button,first,paused=false) {
   let spoken, fallbackText;
   let ctx, audio, current=first, pose, playing, lip, enabled=false, generation=0;

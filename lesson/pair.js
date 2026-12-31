@@ -1,3 +1,4 @@
+import {listenPad,outcome} from '../assets/ghost/deck.js';
 import {GoEngine, BLACK, WHITE, coordName} from '../src/go-engine.js';
 import {explain} from '../src/position-notes.js';
 import {showBoard} from './baduk.js';
@@ -53,6 +54,7 @@ function present(speak=false) {
   if(speak)coach.cue(note.clip||'',note.text);
 }
 function record(comment=''){
+  if(game.gameOver)outcome('go',game.moveNumber);
   cancel();
   notes.push({...explain(game),comment});
   present(true); next();
@@ -123,7 +125,7 @@ $('undo').onclick=()=>{
   coach.stop();present();
   coach.cue(notes.at(-1)?.clip || (game.moveNumber?'':auto?'intro':'pair'),notes.at(-1)?.text);
 };
-$('reset').onclick=()=>$('confirm').showModal();
+$('reset').onclick=()=>{$('confirm').returnValue='';$('confirm').showModal()};
 $('confirm').onclose=()=>{
   if($('confirm').returnValue!=='yes')return;
   game=new GoEngine(19);notes.length=0;mode(auto);
@@ -135,3 +137,20 @@ $('export').onclick=()=>{
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
 mode(auto);
+
+let padPoint=180;
+listenPad(key=>{
+  if($('confirm').open){if(key==='back')$('confirm').close();return}
+  if(key==='back'){if(pending!=null){pending=null;draw()}else location.href='../#go';return}
+  if(key==='aux')return $('undo').click();
+  if(key==='top')return $('listen').click();
+  if(game.turn!==BLACK)return;
+  const x=padPoint%19,y=Math.floor(padPoint/19);
+  padPoint=Math.min(18,Math.max(0,x+Number(key==='right')-Number(key==='left')))+19*Math.min(18,Math.max(0,y+Number(key==='down')-Number(key==='up')));
+  if(key==='ok'){
+    if(pending===padPoint)$('commit').click();
+    else $('stage').querySelectorAll('.cell')[padPoint].click();
+  }
+  $('stage').querySelector('.padFocus')?.classList.remove('padFocus');
+  $('stage').querySelectorAll('.cell')[padPoint].classList.add('padFocus');
+});

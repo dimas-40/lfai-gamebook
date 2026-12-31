@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051715">
-<title>LFAI Ghost · 내 에이전트와 한 수씩</title>
-<meta name="description" content="내 에이전트와 한 화면에서 주고받는 일대일 수업. 바둑을 두고, 식을 풀고, 영어로 주문해 보세요.">
+<title>LFAI Game · 내 AI와 한판</title>
+<meta name="description" content="내 AI와 에어하키를 하고 바둑을 두세요. 보컬, 수학, 영어까지 같은 화면에서 함께 연습합니다.">
 <link rel="manifest" href="manifest.json?v=lfai29">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=lfai29">
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=lfai29">
@@ -23,43 +23,49 @@
 </head>
 <body>
 <header class="frame">
-  <a class="brand" href="./" aria-label="LFAI Ghost 홈"><span id="seal"><img src="favicon.svg" alt="" width="48" height="48"></span>LFAI <em>Ghost</em></a>
+  <a class="brand" href="./" aria-label="LFAI Game 홈"><span id="seal"><img src="favicon.svg" alt="" width="48" height="48"></span>LFAI <em>Game</em></a>
   <nav><button id="about">안내</button><a href="lesson/pair.html">내 에이전트</a><a href="go.html">바둑 본편 <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main class="frame">
   <div class="headline">
-    <div class="overline"><i></i> GHOST TUTOR</div>
-    <h1>내 에이전트와<br><em>한 수씩.</em></h1>
+    <div class="overline"><i></i> GHOST　/　ARCADE</div>
+    <h1>내 AI와<br><em id="headline">한판 붙자.</em></h1>
   </div>
   <div class="theatre">
     <button id="world" type="button" aria-label="배우의 설명 듣기. 좌우로 회전, 두 손가락으로 확대, 두 번 누르면 원위치."><span id="artist"><img src="assets/ghost/portrait.webp" alt=""></span></button>
     <div class="tip" aria-hidden="true"><svg viewBox="0 0 32 22"><path d="M6 16C-6 9 7 5 15 5s15 2 15 6c0 3-5 6-14 6m4-4-5 4 5 4"/></svg>배우 회전 · 두 손가락 확대</div>
   </div>
   <div class="choice">
-    <div role="group" aria-label="수업 고르기" id="subjects">
-      <button data-key="go" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="6" fill="currentColor" stroke="none"/><path d="M17 9a6 6 0 1 1-8 8"/></svg>바둑</button>
+    <div role="group" aria-label="게임과 수업 고르기" id="subjects">
+      <button data-key="arena" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 16q0-4 2-8t5-2h6q4-2 5 2t2 8q0 5-5 0H7q-5 5-5 0Z M6 11h5M8.5 8.5v5m7-1h.4m2-3h.4"/></svg>대전</button>
+      <button data-key="go" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="6" fill="currentColor" stroke="none"/><path d="M17 9a6 6 0 1 1-8 8"/></svg>바둑</button>
+      <button data-key="singer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></svg>보컬</button>
       <button data-key="math" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 6h8M6 2v8m9-4h7M3 15l6 6m0-6-6 6m12-3h7m-7 4h7"/></svg>수학</button>
       <button data-key="english" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 19 7 4l6 15M3 14h8m11 5v-8m0 4.1a3.8 4.2 0 1 1-7.6 0 3.8 4.2 0 0 1 7.6 0z"/></svg>영어</button>
     </div>
-    <p id="quote" role="status">먼저 흑돌을 두세요. 한 수씩 주고받으면서 제가 옆에서 설명할게요.</p>
-    <div class="ctas"><a id="start" href="lesson/pair.html?auto=1"><span>19줄 대국</span><svg viewBox="0 0 26 24"><path d="M2 12h21m-8-8 8 8-8 8"/></svg></a><button class="narrate" id="listen" aria-pressed="false">안내 듣기</button></div>
+    <p id="quote" role="status">아래쪽 손잡이를 움직여서 제 골문을 노려 보세요.</p>
+    <div class="ctas"><a id="start" href="arena/"><span>에어하키 시작</span><svg viewBox="0 0 26 24"><path d="M2 12h21m-8-8 8 8-8 8"/></svg></a><button class="narrate" id="listen" aria-pressed="false">안내 듣기</button></div>
   </div>
 </main>
 <footer class="frame">
-  <div class="folio"><span id="number">01</span><span class="bar"></span><span id="lesson">단수에서 벗어나기</span></div>
+  <div class="folio"><span id="number">01</span><span class="bar"></span><span id="lesson">에어하키 · 5점 선승</span></div>
   <div class="controls"><span id="engine"></span><button id="pause" aria-label="움직임 멈추기"><span aria-hidden="true"></span></button></div>
 </footer>
 <dialog id="info" aria-labelledby="guideTitle">
   <form method="dialog"><button aria-label="안내 닫기" autofocus>×</button></form>
   <div class="overline"><i></i> LFAI GHOST</div>
-  <h2 id="guideTitle">한 화면을 함께 씁니다.</h2>
+  <h2 id="guideTitle">내 AI, Ghost와 함께.</h2>
   <p>배우의 설명을 듣고 직접 답해 보세요. 바둑은 19줄로 두고, 수학과 영어는 한 문제씩 짧게 연습합니다.</p>
+  <a href="arena/"><b>대전</b> 에어하키 네 가지 모드 <span>→</span></a>
+  <a href="vocal/"><b>보컬</b> 한 음을 길게 유지하기 <span>→</span></a>
   <a href="lesson/#go"><b>바둑</b> 단수에서 벗어나기 <span>→</span></a>
   <a href="lesson/#math"><b>수학</b> 식을 풀고 검산하기 <span>→</span></a>
   <a href="lesson/#english"><b>영어</b> 카페에서 주문 고치기 <span>→</span></a>
   <a href="lesson/pair.html"><b>내 에이전트</b> 19줄 바둑 주고받기 <span>→</span></a>
   <p>한 판을 끝까지 두려면 <a href="go.html">바둑 본편</a>을 여세요. 판 크기와 AI 난이도를 고를 수 있습니다.</p>
-  <small>혼자 하는 체험판입니다. 기본 수업은 과목별 규칙과 미리 쓴 대사를 사용하며 마이크나 로그인이 필요 없습니다.</small>
+  <small>기본 대전과 수업은 로그인 없이 실행합니다. 보컬과 손동작을 직접 켜면 해당 센서 권한을 요청합니다. 음성 원본과 카메라 영상은 기기에서만 처리합니다.</small>
+  <p>게임패드의 좌우 버튼으로 종목을 고르고 A로 시작하세요. X는 안내, Y는 메뉴입니다.</p>
+  <small id="recent"></small> <button id="erase" hidden>최고 기록 지우기</button>
 </dialog>
 <script type="module" src="assets/ghost/home.js"></script>
 </body>

@@ -1,7 +1,8 @@
 import * as T from 'three';
 import {Fn, instancedArray, instanceIndex, uniform, float, vec3, vec4, uv, smoothstep, mix, hash, sin, cos} from 'three/tsl';
-import {group, pi, star, lightPool, board, maths, cafe} from './objects.js';
+import {group, pi, star, lightPool, board, maths, cafe, arcade} from './objects.js';
 
+import {enamel} from '../../arena/ice.js';
 // WebGPU updates the orbital field in storage and renders from that same buffer.
 // WebGL2 uses the CPU equivalent without a GPU readback.
 function fireflies(scene,gpu) {
@@ -67,7 +68,8 @@ export async function makeScene(host, key, paused) {
   const props=group(scene);
   const {table,last,hint}=board(props,glow);
   const math=maths(props),english=cafe(props);
-  const sets={go:table,math,english};
+  const extra=arcade(props,enamel(),glow);
+  const sets={go:table,math,english,arena:extra.rink,singer:extra.mic};
   const stars=[[-1.53,1.47,-.12,.19],[1.72,.89,.18,.165],[1.42,1.27,.15,.067],[-1.87,-.23,-.1,.091],[1.59,-.5,0,.078],[-1.13,1.81,0,.074]].map(([x,y,z,s])=>{
     glow(scene,x,y,z-.1,s*5,s*5,0xffc474,.28);
     return star(scene,x,y,z,s);
@@ -108,6 +110,7 @@ export async function makeScene(host, key, paused) {
     stars.forEach((star,i)=>star.rotation.y=.66*Math.sin(time*(.73+i*.18)+i)+pop*3);
     orbit.rotation.z=.33+.05*Math.sin(time*.43);
     mote.position.set(Math.cos(time*.46)*2.13,Math.sin(time*.46)*2.13,0);
+    extra.animate(time,yaw);
     table.position.y=-1.33;
     table.rotation.set(.36,-.33+.078*Math.sin(time*.64)+yaw*.22,0,'XYZ');
     last.position.y=.044+pop*.48;

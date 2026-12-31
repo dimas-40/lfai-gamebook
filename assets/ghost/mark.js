@@ -1,7 +1,7 @@
 import * as T from 'three/webgpu';
 
 // A small virtual studio with strip lights. The environment does not require a photo.
-function studio(){
+export function studio(){
   const w=256,h=128,data=new Uint16Array(w*h*4);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
     const u=i/w,v=j/h;

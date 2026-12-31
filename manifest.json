@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "LFAI Ghost",
-  "short_name": "LFAI Ghost",
-  "description": "내 에이전트와 한 수씩 배우는 바둑, 수학, 영어",
+  "name": "LFAI Game",
+  "short_name": "LFAI Game",
+  "description": "개인 AI와 함께하는 에어하키, 바둑, 보컬, 수학, 영어",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

@@ -1,6 +1,6 @@
-# LFAI Ghost
+# LFAI Game · Ghost
 
-내 에이전트와 한 수씩 주고받는 일대일 수업. 첫 과목은 바둑이며 수학과 영어는 짧은 실습으로 제공한다.
+[플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-ghost/arena/) · [보컬](https://dimas-40.github.io/lfai-ghost/vocal/)
 
 [홈](https://dimas-40.github.io/lfai-ghost/) · [바로 두는 19줄 대국](https://dimas-40.github.io/lfai-ghost/lesson/pair.html?auto=1) · [내 에이전트와 대국](https://dimas-40.github.io/lfai-ghost/lesson/pair.html) · [개인 수업](https://dimas-40.github.io/lfai-ghost/lesson/) · [3D 본편](https://dimas-40.github.io/lfai-ghost/go.html)
 

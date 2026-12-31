@@ -1,6 +1,9 @@
+import {listenPad,recordText,recent,clearScores} from './deck.js';
 import { createCoach } from './coach.js';
 import { lines } from './lines.js';
-import { subjects, subjectKey } from '../../src/subjects.js';
+import { subjects as courses } from '../../src/subjects.js';
+const subjects={arena:{title:'에어하키 · 5점 선승',action:'에어하키 시작',href:'arena/'},go:courses.go,singer:{title:'한 음 길게 내기',action:'보컬 연습',href:'vocal/'},math:courses.math,english:courses.english};
+const subjectKey=k=>Object.hasOwn(subjects,k)?k:'arena';
 const $ = id => document.getElementById(id);
 const world = $('world');
 const tabs = [...document.querySelectorAll('[data-key]')];
@@ -11,12 +14,13 @@ const coach=createCoach($('artist'),$('listen'),current,paused);
 function choose(key) {
   const subject = subjects[key];
   current = key;
+  $('headline').textContent=key==='arena'?'한판 붙자.':key==='singer'?'한 음씩.':key==='math'?'한 줄씩.':key==='english'?'한마디씩.':'한 수씩.';
   tabs.forEach(tab => tab.ariaPressed = String(tab.dataset.key === key));
   $('quote').textContent = lines[key==='go'?'intro':key];
   coach.cue(key==='go'?'intro':key);
-  $('lesson').textContent = subject.title;
+  $('lesson').textContent = recordText(key)||subject.title;
   $('number').textContent = '0' + (Object.keys(subjects).indexOf(key)+1);
-  $('start').href = key==='go'?'lesson/pair.html?auto=1':'lesson/#'+key;
+  $('start').href = subject.href || (key==='go'?'lesson/pair.html?auto=1':'lesson/#'+key);
   $('start').firstElementChild.textContent = subject.action;
   scene?.select(key);
 }
@@ -93,3 +97,24 @@ async function boot() {
   } catch (error) { console.warn('Logo fallback',error.message); }
 }
 boot();
+
+const library=()=>{
+ const last=recent();
+ $('recent').textContent=last?'최근 플레이 · '+recordText(last):'이 브라우저에 게임별 최고 기록을 남깁니다.';
+ $('erase').hidden=!last;
+};
+$('erase').onclick=()=>{clearScores();library();choose(current)};
+library();
+function navigate(key){
+ if($('info').open){if(key==='back')$('info').close();return}
+ if(key==='ok')$('start').click();
+ if(key==='aux')$('listen').click();
+ if(key==='top')$('about').click();
+ const delta=key==='left'?-1:key==='right'?1:0;
+ if(delta)tabs[(tabs.findIndex(t=>t.dataset.key===current)+tabs.length+delta)%tabs.length].click();
+}
+listenPad(navigate);
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')navigate(e.key.slice(5).toLowerCase());
+});
+addEventListener('pageshow',e=>{if(e.persisted){library();choose(current)}});

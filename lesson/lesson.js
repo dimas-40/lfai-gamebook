@@ -1,3 +1,4 @@
+import {listenPad,outcome} from '../assets/ghost/deck.js';
 import {createCoach} from '../assets/ghost/coach.js';
 const coach=createCoach(document.querySelector('.tutor'),document.querySelector('#listen'),'go',matchMedia('(prefers-reduced-motion:reduce)').matches);
 import { cafe } from './cafe.js';
@@ -30,6 +31,7 @@ function reset() {
   openLesson();
 }
 function finish() {
+  if(!state.counted){state.counted=true;outcome(key)}
   const next = subjects[key].next;
   button(subjects[next].name + ' 수업 →', () => { location.hash = next; }, true);
   button('다시 풀기', reset);
@@ -112,3 +114,15 @@ tabs.forEach(tab => tab.onclick = () => { location.hash = tab.dataset.subject; }
 byId('reset').onclick = reset;
 addEventListener('hashchange', openLesson);
 openLesson();
+
+let padIndex=0;
+listenPad(cmd=>{
+  if(cmd==='back'){location.href='../#'+key;return}
+  if(cmd==='aux')return byId('listen').click();
+  const options=[...actions.querySelectorAll('button')];
+  if(!options.length)return;
+  padIndex=(padIndex+options.length+(cmd==='left'?-1:cmd==='right'?1:0))%options.length;
+  const el=options[padIndex];
+  if(cmd==='ok'){el.click();padIndex=0}
+  else el.focus();
+});
