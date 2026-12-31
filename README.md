@@ -1,4 +1,6 @@
-# LFAI Game · Ghost
+# LFAI Game · 내 AI와 배우는 게임
+
+[전체 수업](https://dimas-40.github.io/lfai-game/#library) · [링고아 영어 철자](https://dimas-40.github.io/lfai-game/lingoa/) · [수업 추가 기준](docs/LEARNING.md)
 
 [플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-game/arena/) · [보컬](https://dimas-40.github.io/lfai-game/vocal/) · [그림](https://dimas-40.github.io/lfai-game/sketch/)
 
@@ -25,7 +27,7 @@
 
 ## 검증 상태
 
-- 대국 규칙, 경기 물리, 작전 입력, 음정, 그림, 안내 음원 등 자동 테스트 28개 통과. `npm test`로 재검증한다.
+- 대국 규칙, 경기 물리, 작전 입력, 음정, 그림, 안내 음원 등 자동 테스트 33개 통과. `npm test`로 재검증한다.
 - 헤드리스 Chrome(WebGPU/SwiftShader)에서는 Dawn readback이 `Instance dropped`로 실패하는 환경 버그를 실측. **headed Chrome(Xvfb)에서는 WebGPU 컴퓨트·영향도·착수·AI가 정상**, 콘솔 오류 0.
 - WebGL2 폴백(`?gl=1`)은 영향도용 WebGPU 컴퓨트를 별도 장치로 연다.
 - 실기기(S25 Ultra Adreno 830) 브라우저 실측은 아직 하지 않았습니다.

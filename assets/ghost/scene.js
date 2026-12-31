@@ -69,7 +69,7 @@ export async function makeScene(host, key, paused) {
   const {table,last,hint}=board(props,glow);
   const math=maths(props),english=cafe(props);
   const extra=arcade(props,enamel(),glow);
-  const sets={go:table,math,english,arena:extra.rink,singer:extra.mic,sketch:extra.sketch};
+  const sets={go:table,math,lingoa:english,arena:extra.rink,singer:extra.mic,sketch:extra.sketch};
   const stars=[[-1.53,1.47,-.12,.19],[1.72,.89,.18,.165],[1.42,1.27,.15,.067],[-1.87,-.23,-.1,.091],[1.59,-.5,0,.078],[-1.13,1.81,0,.074]].map(([x,y,z,s])=>{
     glow(scene,x,y,z-.1,s*5,s*5,0xffc474,.28);
     return star(scene,x,y,z,s);

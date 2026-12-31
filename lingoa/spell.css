@@ -1,0 +1,28 @@
+.spelling{grid-template-columns:1fr 1.48fr 1fr;gap:3.2vw}
+.spelling h1{font-size:clamp(30px,3vw,54px)}
+.controls,.top,#sound,.blind{display:flex;align-items:center;gap:10px}
+.controls{margin:22px 0 12px}.controls select{flex:1;width:auto;padding:10px;font-size:16px}
+.controls .quiet{flex:1;padding:10px;color:var(--mint)}
+.blind{font-size:15px;color:#c6dcd8}.blind input{accent-color:var(--mint);width:18px;height:18px}
+.notebook{background:radial-gradient(ellipse at 50% 0%,#14695242,transparent 66%),linear-gradient(150deg,#0d322d,#091c1c);padding:clamp(18px,2.4vw,37px);border-radius:26px;border:1px solid #8ec5bc50;box-shadow:0 22px 52px #0003;text-align:center;min-width:0}
+.top{justify-content:space-between;color:#b5d8d1;font-size:14px}
+progress{display:block;width:100%;height:5px;border:0;margin-top:11px;appearance:none;background:#204a43}
+progress::-webkit-progress-bar{background:#204a43}progress::-webkit-progress-value{background:var(--mint)}
+.notebook h2{font-size:clamp(26px,2.8vw,39px);line-height:1.22;letter-spacing:-.05em;margin:30px auto 16px}
+#sound{justify-content:center;margin-bottom:20px}
+#sound button{border:1px solid #f3d39966;border-radius:100px;padding:10px 17px;color:var(--gold);min-height:44px}
+#sound button:active{background:#ddc69922}
+#answer{text-align:center;font:600 24px system-ui;letter-spacing:.08em;background:#031310ad}
+#answer::placeholder{font:400 16px system-ui;letter-spacing:0}
+#answer[readonly]{color:#c0d2ce;font-size:19px}
+#note,#correction p{font-size:15px;color:#d3e7de;margin:12px 0}
+#correction{color:var(--gold);font:600 21px/1.5 system-ui;overflow-wrap:anywhere;margin-bottom:14px}
+#correction p{font-weight:400}
+.letters{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;letter-spacing:0}
+.letters>*{background:#0e3b35;color:var(--mint);border-radius:6px;min-width:1.15em}
+.letters .change,.letters .missing{background:#ffd19c;color:#3e1c00;text-decoration:underline}
+.letters .extra{color:var(--warm)}
+#reveal{color:#b8d3ce;min-height:42px;padding:10px 15px;margin:8px auto -8px}
+#next{margin-top:8px}
+@media(max-width:960px){.spelling .controls{margin:14px 0 9px}.spelling .studio{min-height:89px}.spelling .tutor{height:100px}.spelling .links{margin:0}.notebook h2{margin:18px auto 11px}.notebook{padding:18px}#sound{margin-bottom:12px}.spelling aside small{display:block;color:#abcfc7}#answer{padding:11px 8px}}
+@media(max-width:380px){.spelling .controls *{font-size:14px}.spelling h1{font-size:24px}nav{gap:9px;font-size:13px}}
