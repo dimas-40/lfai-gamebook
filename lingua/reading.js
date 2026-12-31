@@ -241,4 +241,7 @@ $('pair').onclick=()=>{
 };
 $('contrast').onchange=showPair;
 $('compare').onclick=()=>playPair([0,1]);
-$('match').onclose=()=>sequence.cancel();
+// Dialog close fires asynchronously, sometimes after the next drill has started.
+$('match').onclose=()=>{
+  if(!running&&!$('match').open)sequence.cancel();
+};
