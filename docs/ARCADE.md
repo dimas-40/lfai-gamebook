@@ -1,6 +1,6 @@
 # LFAI Game · Ghost 실행 기록
 
-[설계 초판](GHOST-PLATFORM.md) · [게임 선택](https://dimas-40.github.io/lfai-ghost/) · [고스트 링크](https://dimas-40.github.io/lfai-ghost/arena/) · [보컬](https://dimas-40.github.io/lfai-ghost/vocal/)
+[설계 초판](GHOST-PLATFORM.md) · [게임 선택](https://dimas-40.github.io/lfai-game/) · [고스트 링크](https://dimas-40.github.io/lfai-game/arena/) · [보컬](https://dimas-40.github.io/lfai-game/vocal/)
 
 ## 2026년 12월 31일 구현
 

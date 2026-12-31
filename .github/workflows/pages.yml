@@ -1,4 +1,4 @@
-name: Deploy PARKSY GO to GitHub Pages
+name: Deploy LFAI Game to GitHub Pages
 
 on:
   push:

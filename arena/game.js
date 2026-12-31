@@ -247,7 +247,7 @@ $('accept').onclick=()=>{
 $('model').onclick=async()=>{
   if(location.hostname!=='127.0.0.1'){
     $('modelStatus').replaceChildren('공개판은 개인 모델에 접근하지 않습니다. ');
-    const a=document.createElement('a');a.href='https://github.com/dimas-40/lfai-ghost/blob/main/docs/ARCADE.md';a.textContent='기기에서 실행하는 방법 ↗';$('modelStatus').append(a);return;
+    const a=document.createElement('a');a.href='https://github.com/dimas-40/lfai-game/blob/main/docs/ARCADE.md';a.textContent='기기에서 실행하는 방법 ↗';$('modelStatus').append(a);return;
   }
   const active=request=new AbortController(),nonce=crypto.randomUUID();
   $('model').disabled=true;$('modelStatus').textContent='현재 경기 통계로 기기 LLM이 전술 선택 중…';

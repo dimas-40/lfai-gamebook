@@ -1,8 +1,8 @@
 # LFAI Game · Ghost
 
-[플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-ghost/arena/) · [보컬](https://dimas-40.github.io/lfai-ghost/vocal/)
+[플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-game/arena/) · [보컬](https://dimas-40.github.io/lfai-game/vocal/)
 
-[홈](https://dimas-40.github.io/lfai-ghost/) · [바로 두는 19줄 대국](https://dimas-40.github.io/lfai-ghost/lesson/pair.html?auto=1) · [내 에이전트와 대국](https://dimas-40.github.io/lfai-ghost/lesson/pair.html) · [개인 수업](https://dimas-40.github.io/lfai-ghost/lesson/) · [3D 본편](https://dimas-40.github.io/lfai-ghost/go.html)
+[홈](https://dimas-40.github.io/lfai-game/) · [바로 두는 19줄 대국](https://dimas-40.github.io/lfai-game/lesson/pair.html?auto=1) · [내 에이전트와 대국](https://dimas-40.github.io/lfai-game/lesson/pair.html) · [개인 수업](https://dimas-40.github.io/lfai-game/lesson/) · [3D 본편](https://dimas-40.github.io/lfai-game/go.html)
 
 - **내 에이전트**에서 본인의 Codex나 Claude에 판을 직접 건네고 받은 한 수를 적용한다. 계정과 비밀번호를 받지 않는다. 프로그램에서 구독 세션을 자동 호출하지 않는다.
 - **바로 두는 AI**는 기기의 경량 엔진이 응수한다. 개인 수업의 설명은 과목별 규칙, 미리 작성한 문장과 합성 음성을 사용한다.
