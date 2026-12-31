@@ -4,7 +4,8 @@ import {lines} from '../assets/ghost/lines.js';
 import {outcome,recordText} from '../assets/ghost/deck.js';
 
 const $=id=>document.getElementById(id);
-const coach=createCoach(document.querySelector('.tutor'),$('listen'),'lingoa');
+// Let the renderer sleep between spoken prompts while the player types.
+const coach=createCoach(document.querySelector('.tutor'),$('listen'),'lingoa',true);
 const storage='lfai.lingoa.missed.1';
 const audio=new Audio();
 let missed=[],state,topic='cafe',card,phase='answer',retrying=false,persistent=true;
@@ -111,6 +112,7 @@ function finish(){
   outcome('lingoa',Math.round(100*state.correct/state.total));update();
   cue(pending.length?'checkWord':'wellDone');
 }
+$('answer').addEventListener('input',()=>{if(coach.busy())coach.stop()});
 $('entry').onsubmit=e=>{e.preventDefault();submit()};
 $('play').onclick=()=>listen(false);$('slow').onclick=()=>listen(true);
 $('blind').onchange=()=>{meaning();if($('blind').checked)listen(false)};
