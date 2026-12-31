@@ -1,5 +1,5 @@
 // The console shares only a local order and a few score counters. No event log.
-export const titles={arena:'에어하키',go:'바둑',singer:'보컬',sketch:'그림',math:'수학',english:'카페 영어',lingoa:'영어 철자',lingua:'링구아 발음'};
+export const titles={arena:'에어하키',go:'바둑',singer:'보컬',sketch:'그림',math:'수학',english:'카페 영어',lingoa:'영어 철자',lingua:'링구아',listening:'영어 듣기',speaking:'영어 회화',vocabulary:'영어 어휘',reading:'영어 독해',grammar:'영어 문법'};
 const slot='lfai.ghost.deck.1';
 function read(){
   try{return JSON.parse(localStorage.getItem(slot))||{}}catch{return {}}
@@ -13,13 +13,22 @@ export function outcome(key,value=1,lower=false){
   try{localStorage.setItem(slot,JSON.stringify(data))}catch{}
 }
 export function recordText(key){
-  const entry=read()[key];
+  const data=read(),entry=data[key];
+  if(key==='lingua'){
+    const sessions=['listening','speaking','vocabulary','reading','grammar']
+      .reduce((sum,k)=>sum+(Number(data[k]?.count)||0),0);
+    const parts=[];
+    if(entry?.count)parts.push('발음 확인 '+entry.count+'회');
+    if(sessions)parts.push('영어 '+sessions+'판');
+    return parts.join(' · ');
+  }
   if(!entry?.count)return '';
   const {best,count}=entry;
   if(key==='arena')return count+'경기 · 최장 랠리 '+best+'회';
   if(key==='sketch')return count+'번 · 최고 '+best+'점';
   if(key==='singer')return count+'회 · 최장 '+(best/10).toFixed(1)+'초';
-  if(key==='lingua')return '발음 확인 · '+count+'회';
+  if(key==='speaking')return count+'회 연습';
+  if(['listening','vocabulary','reading','grammar'].includes(key))return count+'회 · 최고 '+best+'%';
   if(key==='lingoa')return count+'회 · 첫 시도 최고 '+best+'%';
   if(key==='go')return count+'판 · 최장 '+best+'수';
   return count+'회 완료';

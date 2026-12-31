@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051715">
-<title>LFAI Game · 링구아 발음</title>
-<meta name="description" content="글자를 먼저 소리 내어 읽고, 발음 예시를 듣고, 짧은 말에 도전하세요.">
+<title>LFAI Game · 링구아</title>
+<meta name="description" content="다섯 문자 발음과 생활 영어를 연습하세요. 카페부터 회의실까지 듣기, 회화, 어휘, 독해, 문법을 한 장면에서 이어 갑니다.">
 <link rel="manifest" href="../manifest.json?v=lfai29">
 <link rel="icon" type="image/x-icon" href="../favicon.ico?v=lfai29">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=lfai29">
@@ -20,83 +20,70 @@
 {"imports":{"three":"../vendor/three/build/three.webgpu.js","three/webgpu":"../vendor/three/build/three.webgpu.js","three/tsl":"../vendor/three/build/three.tsl.js","three/addons/":"../vendor/three/examples/jsm/"}}
 </script>
 <link rel="stylesheet" href="../arena/layout.css">
-<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="studio.css">
+<script>
+  // Keep the original lesson bookmarks and app shortcuts.
+  if (/^#(hira|kata|ru|la|el|phonics)$/.test(location.hash))
+    location.replace('phonics.html'+(location.hash==='#phonics'?'':location.hash));
+</script>
 </head>
 <body>
-<header><a class="brand" href="../#lingua"><span id="seal"><img src="../favicon.svg" alt=""></span>LFAI <i>Game</i></a>
-<nav><button id="map">문자표</button><a href="../#library">전체 수업</a></nav></header>
-<main class="vocal reading">
-  <section class="selection">
-    <div class="kicker">04　/　LINGUA</div>
-    <div class="title"><h1>링구아 <em>발음</em></h1><select id="script" aria-label="문자 선택"></select></div>
-    <p class="intro">눈으로 보고 소리 내어 읽은 다음, 예시 발음과 비교하세요.</p>
-    <div class="picks" role="group" aria-label="읽기 단계">
-      <button data-mode="basic" aria-pressed="true">한 글자</button>
-      <button data-mode="blend" aria-pressed="false">이어 읽기</button>
-      <button data-mode="review" aria-pressed="false">복습</button>
+<header data-study>
+  <a class="brand" href="../#lingua"><span id="seal"><img src="../favicon.svg" alt=""></span>LFAI <i>Game</i></a>
+  <nav><a href="#" id="hub" hidden>과목 선택</a><a href="../#library">전체 수업 ↗</a></nav>
+</header>
+<main>
+  <section id="host">
+    <div class="heading">
+      <div class="kicker"><i></i> LINGUA　/　어학</div>
+      <h1 id="title" tabindex="-1"><em>Lingua</em></h1>
+      <p id="subtitle">소리부터 한 문장까지</p>
+    </div>
+    <div id="stage">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="tutor"><img src="../assets/ghost/portrait.webp" alt=""></div>
+    </div>
+    <div class="caption">
+      <p id="line"></p>
+      <button id="listen" aria-pressed="false">안내 듣기</button>
     </div>
   </section>
-  <section id="card" data-study aria-label="소리 내어 읽기">
-    <div class="top"><b id="context"></b><span id="counter"></span></div>
-    <progress id="progress" value="0" max="1" aria-label="현재 위치"></progress>
-    <button id="face" aria-label="현재 글자 발음 듣기">
-      <strong id="glyph"></strong>
-      <span id="example"></span>
-    </button>
-    <div id="answer" aria-live="polite">
-      <b id="reading"></b>
-      <span id="note"></span>
-    </div>
-    <div class="audio">
-      <button class="main" id="hear"><span id="playLabel">발음 확인</span>
-        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v4m4-8v12M12 3v18m5-15v12m4-8v4"/></svg></button>
-      <button id="slow" class="quiet">천천히</button>
-    </div>
-    <div class="actions">
-      <button id="back" aria-label="이전 글자">←</button>
-      <button id="mark" aria-pressed="false">☆ 복습에 담기</button>
-      <button id="next">다음 →</button>
-    </div>
-    <div class="practice">
-      <button id="pair">헷갈리는 소리</button>
-      <button id="run" aria-pressed="false">▶ 5장 연속 읽기</button>
-    </div>
-    <p id="status" role="status"></p>
+  <section id="school" aria-label="과목 고르기" data-study>
+    <div class="row"><h2>오늘의 장면</h2><span id="count"></span></div>
+    <div id="places" role="group" aria-label="영어 연습 장면"></div>
+    <div id="tracks"></div>
+    <div class="extras"><span>더 연습하기</span><a href="../lingoa/spelling.html">영어 철자 ↗</a><a href="../lesson/#english">카페 역할극 ↗</a></div>
   </section>
-  <aside>
-    <div class="kicker"><i></i> GHOST STUDIO</div>
-    <div class="studio"><div class="tutor"><img src="../assets/ghost/portrait.webp" alt=""></div>
-    <div><p id="line" role="status"></p><button id="listen" aria-pressed="false">안내 듣기</button></div></div>
-    <div class="links"><button id="ask" data-study>내 AI에 물어보기 ↗</button><button id="shuffle" data-study>순서 섞기</button></div>
-    <small id="history"></small>
-    <details><summary>발음 표기와 기록</summary>
-      <p>일본어는 로마자, 나머지 세 언어는 발음 기호를 함께 적었습니다. 한글은 가까운 소리를 알려 주는 힌트입니다. 합성음의 억양이나 길이는 실제 말소리와 다를 수 있어요.</p>
-      <p>마이크는 사용하지 않습니다. 발음을 확인한 카드와 복습 목록만 이 브라우저에 남깁니다.</p>
-      <button id="reset">이 문자 기록 지우기</button>
-    </details>
-  </aside>
+  <section id="work" data-study hidden>
+    <div class="row">
+      <select aria-label="연습할 장면" id="place"></select>
+      <button id="again" hidden></button><span id="counter"></span>
+    </div>
+    <div id="meter" aria-hidden="true"></div>
+    <article id="quiz">
+      <div id="problem"></div>
+      <div id="audio-message" role="status"></div>
+      <div id="choices"></div>
+      <div id="feedback" role="status"></div>
+      <button id="advance" class="main" hidden>다음</button>
+    </article>
+    <div id="summary" hidden></div>
+    <div id="footnotes">
+      <button id="ask">내 AI와 연습하기 ↗</button>
+      <a href="#">다른 과목</a>
+    </div>
+  </section>
+  <noscript>게임에는 자바스크립트가 필요합니다.</noscript>
 </main>
-<footer><span>LINGUA　/　발음</span><a href="../#lingua">홈으로 ↗</a></footer>
-<dialog id="sheet" data-study>
- <form method="dialog"><button aria-label="닫기">×</button></form>
- <h2 id="tableTitle"></h2>
- <div id="letters"></div>
+<footer data-study><span id="storage">이 브라우저에 연습 기록 저장</span><a href="../#lingua">게임 홈 ↗</a></footer>
+<dialog id="assistant" data-study aria-labelledby="coach-title">
+  <form method="dialog"><button class="close" aria-label="닫기">×</button></form>
+  <h2 id="coach-title">내 AI와 연습하기</h2>
+  <p>아래 문장을 복사해 사용 중인 AI의 음성 대화에 붙여 넣으세요. 녹음과 점수는 포함하지 않습니다.</p>
+  <textarea id="prompt" readonly rows="8" aria-label="수업 요청문"></textarea>
+  <button class="main" id="copy">요청문 복사</button>
+  <p id="copied" role="status"></p>
 </dialog>
-<dialog id="match" data-study>
- <form method="dialog"><button aria-label="닫기">×</button></form>
- <h2>헷갈리는 소리</h2>
- <select id="contrast" aria-label="비교할 글자"></select>
- <div id="sides"></div>
- <p id="compareStatus" role="status"></p>
- <button class="main" id="compare">두 소리 이어 듣기</button>
-</dialog>
-<dialog id="prompt" data-study>
- <form method="dialog"><button aria-label="닫기">×</button></form>
- <h2>내 AI와 연습하기</h2>
- <p>아래 내용을 복사해서 음성을 지원하는 내 AI에게 건네세요.</p>
- <blockquote id="instruction"></blockquote>
- <button class="main" id="copy">설명 요청 복사</button>
- <p id="copyResult" role="status"></p>
-</dialog>
-<script type="module" src="reading.js"></script>
-</body></html>
+<script type="module" src="studio.js"></script>
+</body>
+</html>

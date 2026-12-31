@@ -5,11 +5,12 @@ import {charts} from '../lingua/chart.js';
 import {lessons,lessonCards,restore,readingOf,contrasts,forAgent} from '../lingua/lesson.js';
 import {featured,list} from '../assets/ghost/catalog.js';
 
-test('the featured reading lesson is separate from dictation and has no text entry or recorder',()=>{
+test('the reading lesson is separate from dictation and has no text entry or recorder',()=>{
   const item=featured.find(c=>c.group==='어학');
-  assert.equal(item.name,'링구아 발음');
+  assert.equal(item.name,'링구아');
   assert.equal(item.href,'lingua/');
-  const page=readFileSync(new URL('../lingua/index.html',import.meta.url),'utf8');
+  assert.equal(list('어학','발음')[0].href,'lingua/phonics.html');
+  const page=readFileSync(new URL('../lingua/phonics.html',import.meta.url),'utf8');
   assert.doesNotMatch(page,/<(input|textarea)\b|contenteditable/);
   for(const file of ['reading','player','lesson']){
     const js=readFileSync(new URL('../lingua/'+file+'.js',import.meta.url),'utf8');

@@ -2,7 +2,7 @@ import {listenPad,recordText,recent,clearScores,titles} from './deck.js';
 import { createCoach } from './coach.js';
 import { lines } from './lines.js';
 import {courses, featured, groups, list} from './catalog.js';
-const subjectKey=k=>k==='lingoa'?'lingua':featured.some(item=>item.id===k)?k:'singer';
+const subjectKey=k=>courses[k]?.group==='어학'?'lingua':featured.some(item=>item.id===k)?k:'singer';
 const $ = id => document.getElementById(id);
 const world = $('world');
 const tabs = [...document.querySelectorAll('[data-key]')];
