@@ -57,7 +57,7 @@ function cue(name){$('line').textContent=lines[name];presenter.cue(name)}
 function menu(){
   $('title').replaceChildren(el('em','Lingua'));
   $('subtitle').textContent='소리부터 한 문장까지';
-  document.title='링구아 · LFAI Game';
+  document.title='링구아 · LFAI Gamebook';
   $('play-live').href='live.html#'+place;
   $('play-live').querySelector('span').textContent=label(place,saved(place))+'　→';
   const scenesDone=english.filter(c=>stats(c.id+'.'+place,c.id).rounds).length;

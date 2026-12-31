@@ -1,6 +1,6 @@
 # LFAI Game 수업 설계 · 2027년 1월 1일
 
-한 판을 마친 사람이 무엇을 배웠고 다음에는 어디를 고쳐야 할지 알 수 있어야 한다. 홈에서 다섯 분야를 고르고 [전체 수업](https://dimas-40.github.io/lfai-game/#library)에서 목표나 분야로 활동을 찾는다. 기존 에어하키는 기타 게임에 남긴다. 현재는 직접 만든 수업을 모은 웹 카탈로그다. 외부 출품, 다운로드 설치, 결제 기능은 없다.
+한 판을 마친 사람이 무엇을 배웠고 다음에는 어디를 고쳐야 할지 알 수 있어야 한다. 홈에서 다섯 분야를 고르고 [전체 수업](https://dimas-40.github.io/lfai-gamebook/#library)에서 목표나 분야로 활동을 찾는다. 기존 에어하키는 기타 게임에 남긴다. 현재는 직접 만든 수업을 모은 웹 카탈로그다. 외부 출품, 다운로드 설치, 결제 기능은 없다.
 
 | 분야 | 사용자가 하는 일 | 한 판 뒤에 확인할 내용 |
 |---|---|---|
@@ -12,16 +12,16 @@
 
 ## 링구아 · 여섯 과목
 
-[링구아](https://dimas-40.github.io/lfai-game/lingua/)에서 오늘의 장면을 고른다. 발음은 다섯 문자 과정에서 독립적으로 진행한다. 영어는 카페 주문, 기차표 예매, 호텔 체크인, 회의 일정 조율을 각각 다섯 과목으로 구성했다. 영어 한 장면당 23문항으로 네 장면에 총 92문항이다.
+[링구아](https://dimas-40.github.io/lfai-gamebook/lingua/)에서 오늘의 장면을 고른다. 발음은 다섯 문자 과정에서 독립적으로 진행한다. 영어는 카페 주문, 기차표 예매, 호텔 체크인, 회의 일정 조율을 각각 다섯 과목으로 구성했다. 영어 한 장면당 23문항으로 네 장면에 총 92문항이다.
 
 | 과목 | 한 판 | 연습과 피드백 |
 |---|---:|---|
-| [발음](https://dimas-40.github.io/lfai-game/lingua/phonics.html) | 최대 5장 연속 | 글자를 보고 먼저 읽고 같은 소리와 다른 소리를 비교한다 |
-| [듣기](https://dimas-40.github.io/lfai-game/lingua/#listening/cafe) | 5문항 | 영어를 듣고 한국어 뜻을 고른 다음 원문을 확인한다 |
-| [회화](https://dimas-40.github.io/lfai-game/lingua/#speaking/cafe) | 5문장 | 상대의 질문에 답하고 녹음한 소리와 예시를 비교한다. 더 연습할 표현은 직접 고른다 |
-| [어휘](https://dimas-40.github.io/lfai-game/lingua/#vocabulary/cafe) | 5문항 | 한국어 뜻에 맞는 표현을 찾고 대화 속 용례와 발음을 확인한다 |
-| [독해](https://dimas-40.github.io/lfai-game/lingua/#reading/cafe) | 3문항 | 공지나 메일을 읽고 답하면 근거 문장에 밑줄이 표시된다 |
-| [문법](https://dimas-40.github.io/lfai-game/lingua/#grammar/cafe) | 5문항 | 대답의 빈칸을 채운 뒤 문법 설명과 완성된 문장의 음성을 확인한다 |
+| [발음](https://dimas-40.github.io/lfai-gamebook/lingua/phonics.html) | 최대 5장 연속 | 글자를 보고 먼저 읽고 같은 소리와 다른 소리를 비교한다 |
+| [듣기](https://dimas-40.github.io/lfai-gamebook/lingua/#listening/cafe) | 5문항 | 영어를 듣고 한국어 뜻을 고른 다음 원문을 확인한다 |
+| [회화](https://dimas-40.github.io/lfai-gamebook/lingua/#speaking/cafe) | 5문장 | 상대의 질문에 답하고 녹음한 소리와 예시를 비교한다. 더 연습할 표현은 직접 고른다 |
+| [어휘](https://dimas-40.github.io/lfai-gamebook/lingua/#vocabulary/cafe) | 5문항 | 한국어 뜻에 맞는 표현을 찾고 대화 속 용례와 발음을 확인한다 |
+| [독해](https://dimas-40.github.io/lfai-gamebook/lingua/#reading/cafe) | 3문항 | 공지나 메일을 읽고 답하면 근거 문장에 밑줄이 표시된다 |
+| [문법](https://dimas-40.github.io/lfai-gamebook/lingua/#grammar/cafe) | 5문항 | 대답의 빈칸을 채운 뒤 문법 설명과 완성된 문장의 음성을 확인한다 |
 
 **예시**　기차역에서 “Where are you going?”을 듣고 뜻을 고른다. 회화에서는 “I am going to London.”이라고 대답한다. 독해에서는 열차가 10분 늦어졌다는 안내를 읽고 원래 출발 시각을 계산한다.
 
@@ -29,19 +29,19 @@
 - [복습 규칙](../lingua/activities.js)은 과목과 장면별로 일반 연습의 최고 결과와 최근 오답 번호를 브라우저에 남긴다. 복습은 다시 풀 항목만 줄이고 일반 연습의 최고 결과와 횟수를 유지한다. 회화의 기본 평가는 자율식이다. 예시와 같은 문장을 따라 읽은 경우에만 선택적으로 발음과 유창성을 추정한다. [실전 대화와 웹툰 제작](LINGUA-B2C.md)은 같은 예시 대본을 쓴다.
 - [내 답 녹음](../lingua/media.js)은 선택 사항이다. 마이크를 직접 켰을 때만 최대 15초 녹음한다. 녹음은 메모리에서만 재생하고 자기 평가를 마치거나 화면을 떠날 때 폐기한다. 음성 전송이나 계정 연결은 없다.
 - ‘내 AI와 연습하기’에서 현재 과목에 맞는 요청문을 열고 직접 복사해 사용하는 AI에 전달한다. 대화 서비스로 녹음이나 점수를 보내지 않는다.
-- 이전 문자별 주소와 기존 복습 키를 유지했다. 예전 [가타카나 링크](https://dimas-40.github.io/lfai-game/lingua/#kata)를 열어도 해당 문자로 바로 이동한다.
+- 이전 문자별 주소와 기존 복습 키를 유지했다. 예전 [가타카나 링크](https://dimas-40.github.io/lfai-gamebook/lingua/#kata)를 열어도 해당 문자로 바로 이동한다.
 
 ## 링구아 발음
 
-[링구아 발음](https://dimas-40.github.io/lfai-game/lingua/phonics.html)의 목표는 낯선 문자를 보고 읽는 일이다. 글자를 먼저 읽고 화면을 누르면 소리와 힌트가 나온다. 자음과 무음 기호에는 읽을 예시를 함께 표시한다. 사용자의 음성은 녹음하거나 채점하지 않는다.
+[링구아 발음](https://dimas-40.github.io/lfai-gamebook/lingua/phonics.html)의 목표는 낯선 문자를 보고 읽는 일이다. 글자를 먼저 읽고 화면을 누르면 소리와 힌트가 나온다. 자음과 무음 기호에는 읽을 예시를 함께 표시한다. 사용자의 음성은 녹음하거나 채점하지 않는다.
 
 | 과정 | 기본 카드 | 이어 읽기 | 발음 기준 |
 |---|---:|---:|---|
-| [히라가나](https://dimas-40.github.io/lfai-game/lingua/#hira) | 46 | 21 | 일본어. は와 へ는 기본음과 조사로 쓰인 예시를 구분한다. |
-| [가타카나](https://dimas-40.github.io/lfai-game/lingua/#kata) | 46 | 18 | 일본어. 같은 음의 두 가나가 발음 파일을 공유한다. |
-| [키릴 문자](https://dimas-40.github.io/lfai-game/lingua/#ru) | 33 | 12 | 러시아어. Ь와 Ъ는 단어 속에서만 들려준다. |
-| [라틴 문자](https://dimas-40.github.io/lfai-game/lingua/#la) | 24 | 12 | 고전 라틴어의 입문용 발음. 현대 학습용 표기에 따라 모음 u와 자음 v를 두 카드로 분리했다. |
-| [그리스 문자](https://dimas-40.github.io/lfai-game/lingua/#el) | 24 | 12 | 현대 그리스어. η, ι, υ가 같은 기본 소리를 내는 것도 비교한다. |
+| [히라가나](https://dimas-40.github.io/lfai-gamebook/lingua/#hira) | 46 | 21 | 일본어. は와 へ는 기본음과 조사로 쓰인 예시를 구분한다. |
+| [가타카나](https://dimas-40.github.io/lfai-gamebook/lingua/#kata) | 46 | 18 | 일본어. 같은 음의 두 가나가 발음 파일을 공유한다. |
+| [키릴 문자](https://dimas-40.github.io/lfai-gamebook/lingua/#ru) | 33 | 12 | 러시아어. Ь와 Ъ는 단어 속에서만 들려준다. |
+| [라틴 문자](https://dimas-40.github.io/lfai-gamebook/lingua/#la) | 24 | 12 | 고전 라틴어의 입문용 발음. 현대 학습용 표기에 따라 모음 u와 자음 v를 두 카드로 분리했다. |
+| [그리스 문자](https://dimas-40.github.io/lfai-gamebook/lingua/#el) | 24 | 12 | 현대 그리스어. η, ι, υ가 같은 기본 소리를 내는 것도 비교한다. |
 
 - 한글 표기는 근사치다. 일본어는 로마자, 나머지 과정은 선택한 예시의 발음 기호를 함께 제공한다. 한 글자의 예시 하나로 모든 조합의 발음을 설명할 수는 없다.
 - 헷갈리는 소리 64쌍을 각각 또는 연달아 들을 수 있다. 연속 읽기는 한 글자에 2.1초, 조합에 3.2초의 읽을 시간을 먼저 준다. 한 번에 최대 다섯 장을 연습한다. 복습에는 별표로 고른 카드가 들어간다.
@@ -52,7 +52,7 @@
 
 ## 별도 수업 · 영어 철자 연습
 
-[영어 철자 연습](https://dimas-40.github.io/lfai-game/lingoa/spelling.html)에서 카페, 여행, 음악, 미술, 바둑, 업무 중 하나를 고른다. 주제별 여섯 단어를 정상 속도나 느린 속도로 듣고 직접 입력한다. 뜻을 가리고 듣는 연습도 가능하다. 한국어 안내에는 박태정 작가의 음성 모델을 사용했다. 영어 발음 36개는 eSpeak NG의 미국 영어 음성을 사용해 미리 합성했다. 두 종류의 음원은 사이트에 포함한다.
+[영어 철자 연습](https://dimas-40.github.io/lfai-gamebook/lingoa/spelling.html)에서 카페, 여행, 음악, 미술, 바둑, 업무 중 하나를 고른다. 주제별 여섯 단어를 정상 속도나 느린 속도로 듣고 직접 입력한다. 뜻을 가리고 듣는 연습도 가능하다. 한국어 안내에는 박태정 작가의 음성 모델을 사용했다. 영어 발음 36개는 eSpeak NG의 미국 영어 음성을 사용해 미리 합성했다. 두 종류의 음원은 사이트에 포함한다.
 
 - 첫 시도와 복습 점수를 구별한다. 틀린 글자는 빠짐, 추가, 바뀜으로 표시한다. 모르는 단어를 건너뛰면 정답을 공개하고 복습 대상으로 넣는다.
 - 가능하면 다른 두 단어를 먼저 풀고 틀린 단어를 다시 낸다. 재도전은 한 판에 단어당 한 번이다. 여전히 어려운 단어는 다음 연습으로 남긴다.

@@ -2,7 +2,7 @@
 
 2027년 1월 1일 · LFAI Game 제품 기록
 
-[실전 대화 열기](https://dimas-40.github.io/lfai-game/lingua/live.html#cafe) · [따라 읽기](https://dimas-40.github.io/lfai-game/lingua/#speaking/cafe) · [전체 수업 설계](LEARNING.md)
+[실전 대화 열기](https://dimas-40.github.io/lfai-gamebook/lingua/live.html#cafe) · [따라 읽기](https://dimas-40.github.io/lfai-gamebook/lingua/#speaking/cafe) · [전체 수업 설계](LEARNING.md)
 
 ## 소비자가 해 보는 첫 장면
 

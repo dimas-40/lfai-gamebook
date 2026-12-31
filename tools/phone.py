@@ -30,7 +30,7 @@ def main():
         except (ValueError,KeyError,subprocess.SubprocessError):cards=[]
         print(json.dumps({'model':device('shell','getprop','ro.product.model'),'graphics':cards},ensure_ascii=False))
         return
-    root='http://127.0.0.1:17861/' if opt.local else 'https://dimas-40.github.io/lfai-game/'
+    root='http://127.0.0.1:17861/' if opt.local else 'https://dimas-40.github.io/lfai-gamebook/'
     page={'arena':'arena/','vocal':'vocal/','go':'lesson/pair.html?auto=1','home':''}[opt.action]
     print(device('shell','am','start','-a','android.intent.action.VIEW','-d',root+page))
 if __name__=='__main__':main()

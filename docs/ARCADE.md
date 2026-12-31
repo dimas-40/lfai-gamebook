@@ -1,6 +1,6 @@
 # LFAI Game · Ghost 실행 기록
 
-[설계 초판](GHOST-PLATFORM.md) · [게임 선택](https://dimas-40.github.io/lfai-game/) · [에어하키](https://dimas-40.github.io/lfai-game/arena/) · [보컬](https://dimas-40.github.io/lfai-game/vocal/)
+[설계 초판](GHOST-PLATFORM.md) · [게임 선택](https://dimas-40.github.io/lfai-gamebook/) · [에어하키](https://dimas-40.github.io/lfai-gamebook/arena/) · [보컬](https://dimas-40.github.io/lfai-gamebook/vocal/)
 
 ## 2026년 12월 31일 구현
 
@@ -13,11 +13,11 @@
 
 ## 2027년 1월 1일 공개판
 
-저장소를 [dimas-40/lfai-game](https://github.com/dimas-40/lfai-game)으로 변경했다. 기존 바둑 개발 이력을 유지한다. 이전 GitHub Pages 바로가기는 [새 주소](https://dimas-40.github.io/lfai-game/)에서 다시 만든다. Ghost는 함께 경기하는 AI의 이름이다.
+저장소를 `dimas-40/lfai-game`으로 변경했다. 기존 바둑 개발 이력을 유지한다. 이전 GitHub Pages 바로가기는 [새 주소](https://dimas-40.github.io/lfai-gamebook/)에서 다시 만든다. Ghost는 함께 경기하는 AI의 이름이다.
 
 - 홈에서 에어하키, 바둑, 보컬, 그림, 수학, 영어를 고른다. **내 에이전트**에서 원하는 경우에만 기록 요약을 복사한다. 개인 에이전트가 돌려준 한 줄에서 이번 요청의 식별자, 종목 키와 연습 목표를 확인하고 해당 종목을 선택한다.
 - 안내 배우는 화면을 따라 이동하며 박태정 작가의 음성 모델로 만든 안내 55종을 재생한다. 바둑 본편은 기존 성우 대사 29종도 연결했다. 첫 터치 후 소리가 나지 않으면 **안내 듣기**를 누른다. 음성 설정은 같은 브라우저에 보관한다. 경기마다 달라지는 수치와 개별 답변은 글로 표시한다.
-- [그림 연습](https://dimas-40.github.io/lfai-game/sketch/)에서는 아치, 잎사귀, 물결과 소용돌이를 한 획으로 따라 그린다. 선을 길이 기준으로 다시 나누어 차이를 구하고 가장 크게 어긋난 곳을 보여 준다.
+- [그림 연습](https://dimas-40.github.io/lfai-gamebook/sketch/)에서는 아치, 잎사귀, 물결과 소용돌이를 한 획으로 따라 그린다. 선을 길이 기준으로 다시 나누어 차이를 구하고 가장 크게 어긋난 곳을 보여 준다.
 - 에어하키의 맞대응 수비는 32개 위치마다 32가지 궤적을 검토한다. 시작 시 WebGPU와 CPU의 시험 결과를 비교한다. 오차가 기준을 넘거나 장치를 쓸 수 없으면 CPU에서 계산한다. 복식은 전용 수비 규칙을 쓴다.
 - Tab S9의 Chrome에서 3D 바둑판 착수, 배우와 음성 재생, 종목 추천 반영, 그림 채점과 GPU 계산을 확인했다. 합성 음성 스트림으로 220Hz를, 합성 영상 스트림으로 좌우 이동을 확인했다. 측정 종료 후 각 스트림이 닫혔다.
 
@@ -49,3 +49,5 @@ check는 모델명과 Vulkan 장치의 보고 버전만 조회한다. arena, voc
 ## 검증한 범위
 
 S25 Ultra와 Tab S9의 ADB 장치 정보에서 각각 Adreno 830과 740을 조회했다. S25의 llama.cpp는 CPU를 사용했다. 태블릿에서 기기 서버에 임시로 연결해 WebGPU 표시, 터치 시작, 네 경기 모드 전환, 작전 변경과 중복 응답 거부, 8초 합성음, 마이크 거부, WebGL2 대체 화면을 확인했다. 실제 사용자 가창과 손동작의 인식률, 실물 패드, TV, 장시간 발열은 측정 전이다.
+
+2027년 1월 1일 후속 변경으로 [LFAI Gamebook](https://github.com/dimas-40/lfai-gamebook)에서 개발을 이어 간다. [게임북 스토어 발간 원칙](GAMEBOOK-STORE.md)을 함께 참조한다.

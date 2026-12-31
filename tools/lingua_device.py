@@ -10,7 +10,7 @@ import re
 import subprocess
 
 ROOT=Path(__file__).resolve().parent.parent
-PUBLIC='https://dimas-40.github.io/lfai-game/'
+PUBLIC='https://dimas-40.github.io/lfai-gamebook/'
 PRIVATE='http://127.0.0.1:17862/'
 TITLES={'cafe':'카페에서 주문하기','rail':'기차표 예매하기','hotel':'호텔 체크인','office':'회의 일정 조율'}
 OBJECTS={

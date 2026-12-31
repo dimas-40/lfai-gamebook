@@ -2,7 +2,7 @@
 
 2026년 12월 31일 · 첫 공개 설계와 구현 기록
 
-[홈](https://dimas-40.github.io/lfai-game/) · [19줄 해설 대국](https://dimas-40.github.io/lfai-game/lesson/pair.html?auto=1) · [내 에이전트](https://dimas-40.github.io/lfai-game/lesson/pair.html) · [짧은 수업](https://dimas-40.github.io/lfai-game/lesson/) · [기존 3D 본편](https://dimas-40.github.io/lfai-game/go.html)
+[홈](https://dimas-40.github.io/lfai-gamebook/) · [19줄 해설 대국](https://dimas-40.github.io/lfai-gamebook/lesson/pair.html?auto=1) · [내 에이전트](https://dimas-40.github.io/lfai-gamebook/lesson/pair.html) · [짧은 수업](https://dimas-40.github.io/lfai-gamebook/lesson/) · [기존 3D 본편](https://dimas-40.github.io/lfai-gamebook/go.html)
 
 ## 한 화면을 함께 쓰는 개인 과외
 
@@ -53,4 +53,6 @@
 
 `dimas-40/go`의 Git 이력을 이어받아 `dimas-40/lfai-ghost`로 변경했다. 본편은 `go.html`로 옮겼다. 기존 [개발 계획서](DEVELOPMENT-PLAN_Claude.md)의 과거 주소와 당시 기록을 보존했다. [GitHub 안내](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)에 따라 옛 프로젝트 Pages 주소에 의존하지 않고 새 바로가기를 사용한다.
 
-2027년 1월 1일 공개 플랫폼의 이름을 LFAI Game으로 정하고 저장소를 [dimas-40/lfai-game](https://github.com/dimas-40/lfai-game)으로 변경했다. Ghost는 함께 플레이하는 AI의 이름으로 유지한다.
+2027년 1월 1일 공개 플랫폼의 이름을 LFAI Game으로 정하고 저장소를 `dimas-40/lfai-game`으로 변경했다. Ghost는 함께 플레이하는 AI의 이름으로 유지한다.
+
+2027년 1월 1일 후속 변경으로 [LFAI Gamebook](https://github.com/dimas-40/lfai-gamebook)에서 개발을 이어 간다. [게임북 스토어 발간 원칙](GAMEBOOK-STORE.md)을 함께 참조한다.

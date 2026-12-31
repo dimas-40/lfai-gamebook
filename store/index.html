@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051715">
+<title>원작 서가 · LFAI Gamebook Store</title>
+<meta name="description" content="DTSLIB 파피루스 28권에서 출발한 선택형 게임북. 한 편을 열고 두 가지 결말을 만나세요.">
+<link rel="manifest" href="../manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="../lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="../lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="../lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="../lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="../lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="../lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="../lfai-icons/apple-touch-icon.png?v=lfai29">
+<script type="importmap">
+{"imports":{"three":"../vendor/three/build/three.webgpu.js","three/webgpu":"../vendor/three/build/three.webgpu.js","three/tsl":"../vendor/three/build/three.tsl.js","three/addons/":"../vendor/three/examples/jsm/"}}
+</script>
+<link rel="stylesheet" href="shelf.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><span id="seal"><img src="../favicon.svg" width="38" height="38" alt=""></span>LFAI <i>Gamebook</i></a>
+  <nav><a href="#shelf">권별 목록</a><a href="../#library">전체 수업</a></nav>
+</header>
+<main>
+  <section id="reader" aria-labelledby="title">
+    <a id="cover" href="https://dtslib.com/" target="_blank" rel="noopener" aria-label="파피루스 원작 소개 열기">
+      <div class="cloth">
+        <div class="imprint">DTSLIB　/　PAPYRUS</div>
+        <span id="no"></span>
+        <strong id="name"></strong>
+        <svg id="ornament" viewBox="-105 -105 210 210" aria-hidden="true"></svg>
+        <span class="inscription">G A M E B O O K</span>
+      </div>
+    </a>
+    <article>
+      <div id="meta">LFAI GAMEBOOK STORE</div>
+      <h1 id="title" tabindex="-1">파피루스 원작 서가</h1>
+      <p id="scene">원작에서 출발한 한 장면을 골라 보세요.</p>
+      <div id="choices" role="group" aria-label="내 선택"></div>
+      <p id="outcome" role="status"></p>
+      <div id="links"><a id="source" href="https://dtslib.com/" target="_blank" rel="noopener">원작 소개 읽기 ↗</a><a id="next" href="#shelf">다음 권 →</a></div>
+    </article>
+  </section>
+  <section id="shelf" aria-labelledby="shelf-heading">
+    <div class="row"><div><small>DTSLIB　/　PAPYRUS</small><h2 id="shelf-heading">원작 서가</h2></div>
+      <span id="progress" aria-live="polite"></span></div>
+    <p class="intro">소설과 잡지의 소재를 바탕으로 새로 쓴 선택형 장면입니다. 다른 답도 눌러 두 이야기를 비교해 보세요.</p>
+    <div id="filters" role="group" aria-label="서가 분류"></div>
+    <div id="list"></div>
+    <noscript><a href="https://dtslib.com/28repos.html">파피루스 전체 대본 열기 ↗</a></noscript>
+    <p id="storage">선택은 이 브라우저에만 저장됩니다.</p>
+  </section>
+</main>
+<footer><a href="https://dtslib.com/">DTSLIB 파피루스 ↗</a><a href="../">스토어 홈 ↑</a></footer>
+<script type="module" src="shelf.js"></script>
+</body></html>

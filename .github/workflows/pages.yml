@@ -1,4 +1,4 @@
-name: Deploy LFAI Game to GitHub Pages
+name: Deploy LFAI Gamebook to GitHub Pages
 
 on:
   push:
