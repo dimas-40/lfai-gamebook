@@ -153,7 +153,19 @@ export function arcade(parent,ice,glow) {
     const bar=brick(mic,.053,.12,.055,Math.cos(a)*1.31,0,Math.sin(a)*1.31,i%3===0?brass:basic(0x88eddb));
     bars.push(bar);
   }
-  return {rink,mic,animate(t,yaw){
+  const sketch=group(parent);
+  brick(sketch,3.36,.145,2.3,0,-.15,0,brass);
+  brick(sketch,3.29,.08,2.24,0,-.055,0,cream);
+  const stroke=new T.CatmullRomCurve3(Array.from({length:40},(_,i)=>new T.Vector3(i*.07-1.36,.016,.58+.21*Math.sin(i*.24))));
+  const ink=mesh(sketch,new T.TubeGeometry(stroke,72,.015,6,false),surface(0x08392a));
+  const pen=group(sketch);
+  mesh(pen,new T.CylinderGeometry(.066,.066,.9,6),brass,0,.58,0);
+  mesh(pen,new T.CylinderGeometry(.066,.005,.18,12),onyx,0,.09,0);
+  pen.rotation.z=-.65;
+  return {rink,mic,sketch,animate(t,yaw){
+    sketch.position.y=-1.28;sketch.rotation.set(.49,-.2+yaw*.2,0);
+    const part=.5+.5*Math.sin(t*1.27);
+    ink.geometry.setDrawRange(0,Math.ceil(part*72)*36);pen.position.copy(stroke.getPointAt(part));
     rink.position.set(0,-1.28,0);rink.rotation.set(.42,-.29+.07*Math.sin(t)+yaw*.24,0);
     puck.position.x=Math.sin(t*1.67)*1.15;puck.position.z=.72+.25*Math.sin(t*3.34);
     mic.position.y=-1.28;mic.rotation.set(.36,t*.15+yaw*.3,0);

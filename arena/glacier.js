@@ -116,6 +116,7 @@ export async function glacier(node,fallback){
   node.dataset.backend=gpu?'WebGPU':'WebGL2';
   node.replaceChildren(renderer.domElement);
   return {
+    device:gpu?renderer.backend.device:null,
     point(x,y){
       cast.setFromCamera({x:x*2-1,y:1-y*2},camera);cast.ray.intersectPlane(plane,v);
       return [v.x,v.z];

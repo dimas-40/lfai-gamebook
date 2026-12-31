@@ -107,3 +107,12 @@ dialog p a{color:var(--mint);text-decoration:underline}dialog small{color:var(--
   #subjects svg{display:block;width:18px;height:18px}
 }
 @media(max-width:370px){#subjects{gap:4px}#subjects button{padding-inline:3px}}
+
+#personal textarea{font:13px/1.6 system-ui;letter-spacing:0;resize:vertical;display:block;color:#eafff6;background:#011613;border:1px solid var(--line);padding:12px;width:100%;border-radius:14px;min-height:78px}
+#personal #report{min-height:135px}
+#personal>button,#erase{padding:12px 0;font-weight:650;color:var(--mint)}
+#result{overflow-wrap:anywhere}
+#subjects button{font-size:clamp(13px,1vw,16px)}
+@media(min-width:761px) and (max-width:1370px){#subjects svg{display:none}}
+@media(max-width:400px){#subjects{gap:4px}}
+nav #partner{color:var(--mint)}

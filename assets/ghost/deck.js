@@ -1,5 +1,5 @@
 // The console shares only a local order and a few score counters. No event log.
-export const titles={arena:'에어하키',go:'바둑',singer:'보컬',math:'수학',english:'영어'};
+export const titles={arena:'에어하키',go:'바둑',singer:'보컬',sketch:'그림',math:'수학',english:'영어'};
 const slot='lfai.ghost.deck.1';
 function read(){
   try{return JSON.parse(localStorage.getItem(slot))||{}}catch{return {}}
@@ -17,6 +17,7 @@ export function recordText(key){
   if(!entry?.count)return '';
   const {best,count}=entry;
   if(key==='arena')return count+'경기 · 최장 랠리 '+best+'회';
+  if(key==='sketch')return count+'번 · 최고 '+best+'점';
   if(key==='singer')return count+'회 · 최장 '+(best/10).toFixed(1)+'초';
   if(key==='go')return count+'판 · 최장 '+best+'수';
   return count+'회 완료';

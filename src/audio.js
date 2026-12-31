@@ -8,7 +8,10 @@ let master = null;
 let ambient = null;
 let reverb = null;
 let noiseBuffer = null;
-let voiceOn = true;
+let voiceOn = true,guide=null;
+export function attachGuide(actor){
+  guide=actor;
+}
 
 function ac() {
   if (ctx) return ctx;
@@ -385,6 +388,7 @@ export function speechSupported() {
 
 export function setVoiceEnabled(on) {
   voiceOn = !!on;
+  if(guide&&guide.enabled!==voiceOn)guide.setEnabled(voiceOn);
   if (!voiceOn) stopSpeaking();
 }
 
@@ -441,6 +445,11 @@ function speakBrowser(text, opts = {}) {
 
 export function speak(text, opts = {}) {
   if (!voiceOn || !text) return false;
+  if(guide){
+    if(hasVoiceLine(text))guide.take(voiceFile(text),text);
+    else guide.cue(opts.clip||'baduk');
+    return true;
+  }
   try {
     window.speechSynthesis?.cancel?.();
   } catch (err) {
@@ -451,6 +460,7 @@ export function speak(text, opts = {}) {
 }
 
 export function stopSpeaking() {
+  guide?.stop();
   try {
     if (recordedAudio) {
       recordedAudio.pause();

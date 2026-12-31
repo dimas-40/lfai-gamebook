@@ -81,7 +81,8 @@ function decide(g,p){
     // Move behind a puck that slipped past the keeper before pushing it back.
     if(b.z*s>p.z*s+.14){z=p.hi;x=b.x+Math.sign(-b.x||1)*.83}
   }else if(incoming&&dist>=0){
-    x=aim-.39*tilt;z=line;
+    const prediction=style==='adaptive'&&g.guard?.at===g.bounce&&g.elapsed-g.guard.elapsed<.23?g.guard.x:aim;
+    x=prediction*.65+aim*.35-.39*tilt;z=line;
   }else{
     x=b.x*.33+anticipate;z=line+.35;
   }

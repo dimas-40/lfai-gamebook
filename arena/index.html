@@ -75,6 +75,8 @@
   <section id="options" hidden>
     <h2>상대를 고르세요</h2>
     <label for="strategy">위쪽 팀의 전술</label><select id="strategy"><option value="adaptive">맞대응</option><option value="attack">전진 압박</option><option value="guard">골문 수비</option><option value="bank">벽치기</option></select>
+    <p>맞대응 수비 계산　<b id="defense">CPU</b></p>
+    <small>위쪽 AI가 32개 위치에서 32가지 궤적을 비교합니다. 복식과 다른 전술은 자체 판단을 사용합니다.</small>
     <p id="autoOpt" hidden><label><input id="autoPlan" style="width:auto" type="checkbox"> 기기 LLM이 경기 시작과 득점마다 전술 선택</label></p>
     <p id="memory"></p>
     <button id="forget" class="quiet">습관 기록 지우기</button>

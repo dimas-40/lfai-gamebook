@@ -1,12 +1,12 @@
 # LFAI Game · Ghost
 
-[플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-game/arena/) · [보컬](https://dimas-40.github.io/lfai-game/vocal/)
+[플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-game/arena/) · [보컬](https://dimas-40.github.io/lfai-game/vocal/) · [그림](https://dimas-40.github.io/lfai-game/sketch/)
 
 [홈](https://dimas-40.github.io/lfai-game/) · [바로 두는 19줄 대국](https://dimas-40.github.io/lfai-game/lesson/pair.html?auto=1) · [내 에이전트와 대국](https://dimas-40.github.io/lfai-game/lesson/pair.html) · [개인 수업](https://dimas-40.github.io/lfai-game/lesson/) · [3D 본편](https://dimas-40.github.io/lfai-game/go.html)
 
 - **내 에이전트**에서 본인의 Codex나 Claude에 판을 직접 건네고 받은 한 수를 적용한다. 계정과 비밀번호를 받지 않는다. 프로그램에서 구독 세션을 자동 호출하지 않는다.
 - **바로 두는 AI**는 기기의 경량 엔진이 응수한다. 개인 수업의 설명은 과목별 규칙, 미리 작성한 문장과 합성 음성을 사용한다.
-- 홈과 수업은 MXCM과 같은 디지털 배우를 불러온다. 개발용 로컬 서버에서 같은 출처에 `/lfai-webgl/stage/`가 없는 경우 배우의 첫 화면으로 대체한다. 수업과 대국은 계속 사용할 수 있다.
+- 홈과 종목별 화면은 MXCM과 같은 디지털 배우를 불러온다. 안내 듣기를 누르면 박태정 작가의 목소리로 합성한 대사와 입 모양이 함께 재생된다. 개발용 로컬 서버에서 같은 출처에 `/lfai-webgl/stage/`가 없는 경우 배우의 첫 화면으로 대체한다. 수업과 대국은 계속 사용할 수 있다.
 - [제품 구상 · 자료 검토 · 구현 범위](docs/LFAI-GHOST.md)
 
 ## PARKSY GO · 기존 바둑 본편
@@ -25,7 +25,7 @@
 
 ## 검증 상태
 
-- 엔진과 수업 규칙 16개 테스트 통과. `npm test`로 재검증한다.
+- 대국 규칙, 경기 물리, 작전 입력, 음정, 그림, 안내 음원 등 자동 테스트 28개 통과. `npm test`로 재검증한다.
 - 헤드리스 Chrome(WebGPU/SwiftShader)에서는 Dawn readback이 `Instance dropped`로 실패하는 환경 버그를 실측. **headed Chrome(Xvfb)에서는 WebGPU 컴퓨트·영향도·착수·AI가 정상**, 콘솔 오류 0.
 - WebGL2 폴백(`?gl=1`)은 영향도용 WebGPU 컴퓨트를 별도 장치로 연다.
 - 실기기(S25 Ultra Adreno 830) 브라우저 실측은 아직 하지 않았습니다.

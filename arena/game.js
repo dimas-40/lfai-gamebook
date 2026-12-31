@@ -1,5 +1,6 @@
+import {defensiveCoach} from './defense.js';
 import {outcome} from '../assets/ghost/deck.js';
-import {match,serve,tick,move,profile,snapshot,stats,styles,advice,STEP,clamp} from './rink.js';
+import {match,serve,tick,move,profile,snapshot,stats,styles,advice,STEP} from './rink.js';
 import {strategyRequest,readStrategy,respond} from './strategy.js';
 import {tracking} from './motion.js';
 import {flat} from './ice.js';
@@ -9,6 +10,9 @@ import {lines} from '../assets/ghost/lines.js';
 const $=id=>document.getElementById(id),rink=$('rink'),popup=$('popup');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let pauseSeal,paused=false,history=profile(),g,level=1,style='adaptive',view;
+const defense=defensiveCoach(()=>g,kind=>{
+  rink.dataset.defense=kind;$('defense').textContent=kind==='GPU'?'WebGPU · 32 × 32':'CPU · 32 × 32';
+});
 let last=0,carry=0,log=[],highlight=[],replay=0,clipTime=0,frame=0;
 let pending,token,recognition,request,automatic;
 let effects=true,audio;
@@ -80,7 +84,7 @@ $('play').onclick=play;
 $('sound').onclick=()=>{effects=!effects;$('sound').ariaPressed=String(effects);$('sound').textContent=effects?'효과음 켬':'효과음 끔'};
 $('replay').onclick=()=>{
   if(!highlight.length)return;
-  paused=true;replay=1;clipTime=0;last=0;hud();
+  coach.cue('again');paused=true;replay=1;clipTime=0;last=0;hud();
 };
 // Language models choose between rally policies. The simulation never waits.
 async function autoPlan(){
@@ -105,8 +109,8 @@ function announce(e){
   if(e.type==='goal'){
     if(e.over&&g.mode!=="watch")outcome("arena",g.longest);
     save();highlight=[...log,snapshot(g)];autoPlan();
-    if(g.mode==='watch')cue('',(e.winner?'위':'아래')+'쪽 팀이 '+(e.over?'승리했습니다.':'한 점을 얻었습니다.'));
-    else if(e.over)cue(g.mode==='team'?'':e.winner?'lost':'won',g.mode==='team'?(e.winner?'아쉽지만 상대 팀이 이겼어요.':'우리가 이겼어요!'):undefined);
+    if(g.mode==='watch')cue('review',(e.winner?'위':'아래')+'쪽 팀이 '+(e.over?'승리했습니다.':'한 점을 얻었습니다.'));
+    else if(e.over)cue(g.mode==='team'?'review':e.winner?'lost':'won',g.mode==='team'?(e.winner?'아쉽지만 상대 팀이 이겼어요.':'우리가 이겼어요!'):undefined);
     else if(!e.winner&&e.bank)cue('wallShot');
     else if(g.mode==='duel'&&advice(g)!=='arena'&&g.style==='adaptive')cue(advice(g));
     else if(g.mode==='team')cue('',e.winner?'다음에는 제가 앞에서 막아 볼게요.':'좋아요. 우리 팀이 한 골 넣었어요.');
@@ -158,6 +162,7 @@ function draw(now){
   const dt=last?Math.min((now-last)/1000,.062):0;last=now;
   pad(dt);
   if(!paused&&!popup.open&&g.phase!=='ready'&&g.phase!=='over'){
+    defense.update(now);
     carry+=dt;
     while(carry>=STEP){
       tick(g);carry-=STEP;
@@ -216,7 +221,7 @@ function answer(plan){
   if(plan.style&&g.mode==='echo')plan={say:'분신 모드에서는 내 습관을 따라 합니다. 전술은 다른 모드에서 바꿀 수 있어요.'};
   if(plan.style){if(request)abort();style=g.style=plan.style;hud()}
   $('answer').textContent=plan.say;
-  if(plan.say)cue('',plan.say);
+  if(plan.say)cue(plan.style||'review',plan.say);
 }
 $('strategy').onchange=()=>answer({style:$('strategy').value,say:styles[$('strategy').value]+' 전술을 선택했습니다.'});
 $('bench').onclick=e=>{if(e.target.dataset.order)answer(respond(g,e.target.dataset.order))};
@@ -298,13 +303,13 @@ addEventListener('pagehide',leave);
 addEventListener('blur',()=>keys.clear());
 new ResizeObserver(()=>frame=0).observe(rink);
 function fallback(){
-  view=flat(rink);frame=0;$('renderer').textContent='Canvas';
+  view=flat(rink);defense.connect(null);frame=0;$('renderer').textContent='Canvas';
 }
 reset('duel');fallback();
 requestAnimationFrame(draw);
 if(!new URLSearchParams(location.search).has('flat')){
   import('./glacier.js').then(m=>m.glacier(rink,fallback)).then(gpu=>{
-    view=gpu;frame=0;$('renderer').textContent=rink.dataset.backend;
+    view=gpu;defense.connect(gpu.device);frame=0;$('renderer').textContent=rink.dataset.backend;
   }).catch(e=>console.warn('링크 기본 화면',e.message));
 }
 import('../assets/ghost/mark.js').then(m=>m.start($('seal'),reduced)).then(p=>{pauseSeal=p;hud()}).catch(()=>{});

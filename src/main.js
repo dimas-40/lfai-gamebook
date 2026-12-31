@@ -46,7 +46,7 @@ import {
   loseSound,
   placeSound,
   selectSound,
-  setVoiceEnabled,
+  attachGuide, setVoiceEnabled,
   speak,
   speechSupported,
   stoneSound,
@@ -1706,7 +1706,7 @@ function afterMove() {
   }
   const note = explain(e);
   if (!state.story && note && state.voiceOn && document.getElementById('commentary').open) {
-    speak(note.text);
+    speak(note.text,{clip:note.clip});
   }
   if (!e.gameOver) setTimeout(() => maybeAI(), 140);
 }
@@ -2694,3 +2694,16 @@ window.addEventListener("resize", () => {
 });
 
 boot();
+
+// The title and the full board use the same presenter and mute preference.
+import {createCoach} from '../assets/ghost/coach.js';
+const hostButton=$('gameListen');
+const host=createCoach($('gameGuide'),hostButton,'training',true);
+attachGuide(host);
+function syncVoice(){
+  state.voiceOn=host.enabled;
+  setVoiceEnabled(state.voiceOn);
+  updateVoiceButtons();
+}
+new MutationObserver(syncVoice).observe(hostButton,{attributes:true,attributeFilter:['aria-pressed']});
+syncVoice();host.cue('training');

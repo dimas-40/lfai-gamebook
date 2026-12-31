@@ -1,8 +1,8 @@
-import {listenPad,recordText,recent,clearScores} from './deck.js';
+import {listenPad,recordText,recent,clearScores,titles} from './deck.js';
 import { createCoach } from './coach.js';
 import { lines } from './lines.js';
 import { subjects as courses } from '../../src/subjects.js';
-const subjects={arena:{title:'에어하키 · 5점 선승',action:'에어하키 시작',href:'arena/'},go:courses.go,singer:{title:'한 음 길게 내기',action:'보컬 연습',href:'vocal/'},math:courses.math,english:courses.english};
+const subjects={arena:{title:'에어하키 · 5점 선승',action:'에어하키 시작',href:'arena/'},go:courses.go,singer:{title:'한 음 길게 내기',action:'보컬 연습',href:'vocal/'},sketch:{title:'한 줄로 그리기',action:'그림 시작',href:'sketch/'},math:courses.math,english:courses.english};
 const subjectKey=k=>Object.hasOwn(subjects,k)?k:'arena';
 const $ = id => document.getElementById(id);
 const world = $('world');
@@ -14,7 +14,7 @@ const coach=createCoach($('artist'),$('listen'),current,paused);
 function choose(key) {
   const subject = subjects[key];
   current = key;
-  $('headline').textContent=key==='arena'?'한판 붙자.':key==='singer'?'한 음씩.':key==='math'?'한 줄씩.':key==='english'?'한마디씩.':'한 수씩.';
+  $('headline').textContent=key==='arena'?'한판 붙자.':key==='singer'?'한 음씩.':key==='sketch'?'한 획씩.':key==='math'?'한 줄씩.':key==='english'?'한마디씩.':'한 수씩.';
   tabs.forEach(tab => tab.ariaPressed = String(tab.dataset.key === key));
   $('quote').textContent = lines[key==='go'?'intro':key];
   coach.cue(key==='go'?'intro':key);
@@ -118,3 +118,23 @@ addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight')navigate(e.key.slice(5).toLowerCase());
 });
 addEventListener('pageshow',e=>{if(e.persisted){library();choose(current)}});
+
+let turn;
+$('partner').onclick=()=>{
+  turn=crypto.randomUUID();
+  const overview=Object.keys(titles).map(k=>k+' '+titles[k]+' · '+(recordText(k)||'첫 도전')).join('\n');
+  $('report').value='LFAI Game. 나와 나눈 대화에서 아는 내 선호와 아래 플레이 기록을 참고해서 오늘 할 종목과 목표 하나를 제안해 줘. game에는 영문 키만 넣고 JSON 한 줄로 답해 줘.\n'+overview+'\n'+JSON.stringify({turn,game:'arena',goal:'오늘의 목표 한 문장'});
+  $('result').textContent='';$('suggest').value='';$('personal').showModal();
+};
+$('sendRecord').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('report').value);$('result').textContent='복사했습니다. 본인 에이전트의 대화창에 붙여 넣으세요.'}
+  catch{$('report').select();$('result').textContent='선택된 내용을 복사하세요.'}
+};
+$('chooseGame').onclick=()=>{
+  try{
+    const pick=JSON.parse($('suggest').value.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));
+    if(!turn||pick.turn!==turn||typeof pick.game!=='string'||!Object.hasOwn(titles,pick.game)||typeof pick.goal!=='string'||!pick.goal.trim()||pick.goal.length>90)throw Error();
+    turn=null;$('personal').close();history.replaceState(null,'','#'+pick.game);
+    choose(pick.game);$('quote').textContent='오늘의 목표 · '+pick.goal;
+  }catch{$('result').textContent='이번 요청의 종목 키, 차례와 90자 이내의 목표를 확인하세요.'}
+};

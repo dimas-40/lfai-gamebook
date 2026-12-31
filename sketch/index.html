@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051715">
+<title>LFAI Game · 드로잉</title>
+<meta name="description" content="디지털 배우와 한 줄을 그리고 이전에 그린 선과 비교합니다.">
+<link rel="manifest" href="../manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="../lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="../lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="../lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="../lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="../lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="../lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="../lfai-icons/apple-touch-icon.png?v=lfai29">
+<script type="importmap">
+{"imports":{"three":"../vendor/three/build/three.webgpu.js","three/webgpu":"../vendor/three/build/three.webgpu.js","three/tsl":"../vendor/three/build/three.tsl.js","three/addons/":"../vendor/three/examples/jsm/"}}
+</script>
+<link rel="stylesheet" href="../arena/layout.css">
+</head>
+<body>
+<header><a class="brand" href="../#sketch"><span id="seal"><img src="../favicon.svg" alt=""></span>LFAI <i>Game</i></a>
+<nav><a href="../arena/">대전</a><a href="../vocal/">보컬</a><a href="../lesson/pair.html?auto=1">바둑</a></nav></header>
+<main class="vocal drawing">
+<section>
+  <div class="kicker">03　/　DRAWING</div>
+  <h1>한 줄로 <em>그리기.</em></h1>
+  <p class="intro">배우가 시범을 보이면 손가락이나 펜으로 같은 방향을 따라 그려 보세요.</p>
+  <div class="picks" id="shapes"><button data-shape="arch">아치</button><button data-shape="leaf">잎사귀</button><button data-shape="wave">물결</button><button data-shape="curl">소용돌이</button></div>
+  <button id="show" class="main">시범 보기 <span>▶</span></button>
+  <div class="links"><button id="guide">밑그림 끄기</button><button id="ghost">최고 기록 보기</button></div>
+</section>
+<section class="meter">
+  <canvas id="paper" width="880" height="880" tabindex="0" aria-label="한 줄 그리기. 금색 점에서 시작해 손을 떼면 평가합니다."></canvas>
+  <dl><div><dt>선 일치도</dt><dd id="score">—</dd></div><div><dt>내 최고</dt><dd id="best">—</dd></div><div><dt>오차 큰 곳</dt><dd id="miss">—</dd></div></dl>
+  <button class="main" id="clear">다시 그리기 <span>↻</span></button>
+</section>
+<aside>
+  <div class="kicker"><i></i> GHOST STUDIO</div>
+  <div class="studio"><div class="tutor"><img src="../assets/ghost/portrait.webp" alt=""></div>
+  <div><p id="line" role="status"></p><button id="listen" aria-pressed="false">안내 듣기</button></div></div>
+  <p id="summary">금색 점에서 시작하세요. 선의 진행 방향과 위치를 비교합니다.</p>
+  <div class="links"><button id="detail" disabled>차이 다시 보기</button><button id="forget">이 도형 기록 지우기</button></div>
+  <small>도형마다 최고 선 하나를 이 브라우저에만 남깁니다. 일치도는 이 예시 선과 얼마나 가까운지만 보여 줍니다.</small>
+</aside></main>
+<footer><span>GHOST STUDIO</span><span>손가락 · 펜 · 마우스</span><a href="../#sketch">홈으로 ↗</a></footer>
+<script type="module" src="./studio.js"></script>
+</body></html>
