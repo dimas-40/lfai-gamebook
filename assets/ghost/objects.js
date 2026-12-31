@@ -172,3 +172,32 @@ export function arcade(parent,ice,glow) {
     bars.forEach((b,i)=>{b.scale.y=.64+2.5*(.5+.5*Math.sin(t*3+i*.49));b.position.y=b.scale.y*.06});
   }};
 }
+
+// A small rotating speech laboratory. Each tile carries the learner's first sound.
+export function phonics(parent){
+  const root=group(parent);
+  const green=surface(0x0c5144,.3,.3);
+  for(const [radius,height,y,mat] of [[1.69,.14,-.08,green],[1.71,.035,-.12,brass],[1.52,.035,.005,onyx]]){
+    mesh(root,new T.CylinderGeometry(radius,radius,height,84),mat,0,y,0);
+  }
+  const tiles=['あ','ア','Я','Ā','Ω'].map((letter,i)=>{
+    const tile=group(root),cx=document.createElement('canvas');cx.width=cx.height=256;
+    const brush=cx.getContext('2d');brush.fillStyle='#fff0cf';brush.fillRect(0,0,256,256);
+    brush.strokeStyle='#b58845';brush.lineWidth=6;brush.strokeRect(9,9,238,238);
+    brush.font='bold 152px Georgia,sans-serif';brush.textAlign='center';brush.textBaseline='middle';
+    brush.fillStyle='#103b33';brush.fillText(letter,128,139);
+    const tex=new T.CanvasTexture(cx);tex.colorSpace=T.SRGBColorSpace;
+    const face=new T.MeshStandardMaterial({map:tex,roughness:.52});
+    mesh(tile,new T.BoxGeometry(.52,.52,.12),[brass,brass,brass,brass,face,brass]);
+    return tile;
+  });
+  return {root,animate(t,yaw){
+    root.position.y=-1.29;
+    root.rotation.set(.28,.15*Math.sin(t*.7)+yaw*.29,0);
+    tiles.forEach((tile,i)=>{
+      const a=(i-2)*.47;
+      tile.position.set(Math.sin(a)*1.46,.24+.028*Math.sin(t*2+i),Math.cos(a)*1.46);
+      tile.rotation.set(-.36,a*.62,0);
+    });
+  }};
+}

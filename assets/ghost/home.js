@@ -2,7 +2,7 @@ import {listenPad,recordText,recent,clearScores,titles} from './deck.js';
 import { createCoach } from './coach.js';
 import { lines } from './lines.js';
 import {courses, featured, groups, list} from './catalog.js';
-const subjectKey=k=>featured.some(item=>item.id===k)?k:'singer';
+const subjectKey=k=>k==='lingoa'?'lingua':featured.some(item=>item.id===k)?k:'singer';
 const $ = id => document.getElementById(id);
 const world = $('world');
 const tabs = [...document.querySelectorAll('[data-key]')];
@@ -147,7 +147,7 @@ let turn;
 $('partner').onclick=()=>{
   turn=crypto.randomUUID();
   const overview=featured.map(({id:k})=>k+' '+titles[k]+' · '+(recordText(k)||'첫 도전')).join('\n');
-  $('report').value='LFAI Game. 나와 나눈 대화에서 아는 내 선호와 아래 플레이 기록을 참고해서 오늘 할 종목과 목표 하나를 제안해 줘. game에는 영문 키만 넣고 JSON 한 줄로 답해 줘.\n'+overview+'\n'+JSON.stringify({turn,game:'lingoa',goal:'오늘의 목표 한 문장'});
+  $('report').value='LFAI Game. 나와 나눈 대화에서 아는 내 선호와 아래 플레이 기록을 참고해서 오늘 할 종목과 목표 하나를 제안해 줘. game에는 영문 키만 넣고 JSON 한 줄로 답해 줘.\n'+overview+'\n'+JSON.stringify({turn,game:'lingua',goal:'오늘의 목표 한 문장'});
   $('result').textContent='';$('suggest').value='';$('personal').showModal();
 };
 $('sendRecord').onclick=async()=>{

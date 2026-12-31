@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051715">
+<title>LFAI Game · 영어 철자 연습</title>
+<meta name="description" content="영어 단어를 듣고 철자를 쓰세요. 틀린 단어를 모아 다시 연습합니다.">
+<link rel="manifest" href="../manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="../lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="../lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="../lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="../lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="../lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="../lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="../lfai-icons/apple-touch-icon.png?v=lfai29">
+<script type="importmap">
+{"imports":{"three":"../vendor/three/build/three.webgpu.js","three/webgpu":"../vendor/three/build/three.webgpu.js","three/tsl":"../vendor/three/build/three.tsl.js","three/addons/":"../vendor/three/examples/jsm/"}}
+</script>
+<link rel="stylesheet" href="../arena/layout.css">
+<link rel="stylesheet" href="spell.css">
+</head>
+<body>
+<header><a class="brand" href="../#lingua"><span id="seal"><img src="../favicon.svg" alt=""></span>LFAI <i>Game</i></a>
+<nav><a href="../lesson/#english">카페 회화</a><a href="../#library">전체 수업</a></nav></header>
+<main class="vocal spelling">
+  <section>
+    <div class="kicker">ENGLISH　/　SPELLING</div>
+    <h1>영어 <em>철자 연습</em></h1>
+    <p class="intro">단어를 귀로 듣고 철자를 적으세요. 틀린 글자를 확인한 뒤 같은 단어에 다시 도전합니다.</p>
+    <div class="controls">
+      <select id="topic" aria-label="어휘 주제"></select>
+      <button id="review" class="quiet" disabled>오답 복습</button>
+    </div>
+    <label class="blind"><input type="checkbox" id="blind"> 뜻을 가리고 듣기</label>
+  </section>
+  <section class="notebook" aria-label="받아쓰기">
+    <div class="top"><b id="counter"></b><span id="total"></span></div>
+    <progress id="progress" value="0" max="6" aria-label="첫 시도 진행률"></progress>
+    <h2 id="meaning"></h2>
+    <div id="sound"><button id="play" type="button">▶ 발음 듣기</button><button id="slow" type="button">천천히</button></div>
+    <form id="entry" autocomplete="off">
+      <input id="answer" type="text" placeholder="영어로 입력" aria-label="영어 철자 입력" lang="en" inputmode="text" autocomplete="off" maxlength="24" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <p id="note" role="status"></p>
+      <div id="correction" aria-live="polite"></div>
+      <button class="main" id="verify">정답 확인 <span>↵</span></button>
+    </form>
+    <button id="next" class="main" hidden>다음 단어</button>
+    <button id="reveal">모르겠어요</button>
+  </section>
+  <aside>
+    <div class="kicker"><i></i> GHOST STUDIO</div>
+    <div class="studio"><div class="tutor"><img src="../assets/ghost/portrait.webp" alt=""></div>
+    <div><p id="line" role="status"></p><button id="listen" aria-pressed="false">안내 듣기</button></div></div>
+    <p id="summary"></p>
+    <div class="links"><button id="restart">처음부터</button><button id="forget">오답 기록 지우기</button></div>
+    <small>복습할 단어와 연습 성적만 이 브라우저에 보관합니다.</small>
+  </aside>
+</main>
+<footer><span>ENGLISH　/　SPELLING</span><a href="../#lingua">홈으로 ↗</a></footer>
+<script type="module" src="spell.js"></script>
+</body></html>

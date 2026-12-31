@@ -1,0 +1,80 @@
+.reading{grid-template-columns:1fr 1.47fr 1fr;gap:3.2vw}
+.reading h1{font-size:clamp(29px,2.95vw,49px)}
+#script{font-weight:650;font-size:17px;margin-top:6px}
+.reading .picks{margin:12px 0 0}
+#card{background:radial-gradient(ellipse at 50% 35%,#155a474a,transparent 70%),linear-gradient(155deg,#0a312d,#091c1c);padding:clamp(23px,2.2vw,35px);border-radius:30px;border:1px solid #8ec5bc50;box-shadow:0 22px 52px #0003;text-align:center;min-width:0}
+.top,.audio,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top{font-size:14px;font-weight:500;color:#d8f1e6;font-variant-numeric:tabular-nums}
+#counter{color:var(--gold)}
+progress{display:block;width:100%;height:4px;border:0;margin-top:14px;appearance:none;background:#204a43}
+progress::-webkit-progress-bar{background:#204a43}progress::-webkit-progress-value{background:var(--mint)}
+#face{width:100%;height:clamp(176px,26svh,260px);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;gap:6px;color:#fff6d9;position:relative}
+#glyph{font:500 clamp(58px,7.5vw,112px)/1.24 Georgia,"Noto Serif CJK JP","Noto Sans JP",sans-serif;text-shadow:0 2px 30px #ffd78630;white-space:nowrap}
+.long #glyph{font-size:clamp(36px,4.5vw,74px)}
+#example{display:block;color:#d2fae9;font-size:22px;letter-spacing:.03em;line-height:1.4}
+#example:empty{display:none}
+#answer{min-height:100px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);gap:6px;padding:14px 0 18px;line-height:1.48}
+#answer b{font-size:17px;font-weight:500}
+#answer.open b{font-size:24px;color:var(--mint);font-weight:660;letter-spacing:.01em}
+#note,#status{font-size:15px;color:#bdd6d2;word-break:keep-all;text-wrap:balance}
+#status:empty{display:none}#status{color:var(--gold)}
+.audio .main{flex:2;justify-content:space-between}
+.audio .quiet{margin:0;min-height:50px;font-size:16px}
+#hear.playing svg{animation:beat .35s ease-in-out alternate infinite}
+@keyframes beat{from{transform:scaleY(.5)}to{transform:scaleY(1.22)}}
+@media(prefers-reduced-motion:reduce){#hear.playing svg{animation:none}}
+.actions{margin-top:12px}
+.actions button{min-height:45px;color:#c6e0d9;min-width:44px}
+#back{font-size:23px;text-align:left}#next{font-weight:680;color:var(--mint)}
+#mark[aria-pressed=true]{color:var(--gold);font-weight:670}
+.reading aside small{display:block;margin-top:8px}
+details{font-size:14px;color:var(--dim);margin-top:12px}
+summary{padding:10px 0;cursor:pointer}
+#reset{color:var(--gold);padding:8px 0}
+dialog h2{font-size:20px;margin:0 0 18px}
+dialog form button{position:absolute;top:17px;right:15px;width:41px;height:41px;font-size:25px}
+#letters{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#letters.words{grid-template-columns:repeat(3,1fr)}
+#letters button{background:#153832;border-radius:10px;min-height:45px;font-size:19px;white-space:nowrap}
+#letters.words button{font-size:17px}
+#letters button[aria-pressed=true]{background:var(--mint);color:#092720;font-weight:700}
+blockquote{font-size:15px;line-height:1.65;background:#041a18;border-radius:13px;padding:14px;margin:0;white-space:pre-wrap;user-select:text}
+@media(max-width:960px){
+  .reading{gap:12px}.title{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .reading h1{font-size:clamp(21px,6.2vw,30px);margin:0!important}
+  #script{font-size:16px;padding:9px 11px;margin:0;width:auto;min-width:118px}
+  #card{padding:17px 18px 9px;border-radius:23px}
+  #face{height:clamp(136px,20svh,180px)}
+  #glyph{font-size:clamp(61px,20vw,95px)}
+  .long #glyph{font-size:clamp(35px,10.8vw,56px)}
+  #example{font-size:18px}
+  #answer{min-height:82px;padding:10px 0 15px}
+  #answer.open b{font-size:21px}
+  .actions{margin-top:5px;font-size:15px}
+  .audio .quiet{min-height:44px;padding:7px 5px}
+  .reading aside{order:3}.reading .studio{min-height:84px}
+  .reading .tutor{height:98px}
+  .reading .links{margin:0}.reading aside small{margin:6px 0}
+  details{margin-top:4px}
+}
+@media(max-width:370px){#card{padding-inline:13px}#letters.words button{font-size:15px}.reading .picks button{font-size:14px}#script{min-width:112px;font-size:15px}.actions{font-size:14px}.title h1{font-size:21px}}
+.practice,#sides{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.practice{padding:4px 0}
+.practice button,#sides button{border:1px solid var(--line);color:#d7ffef;background:#092e29;border-radius:14px;min-height:44px;font-weight:580}
+.practice button{font-size:clamp(13px,1.1vw,16px);padding:7px 3px}
+.practice [aria-pressed=true],#sides .active{border-color:var(--gold);color:var(--gold);background:#60452355}
+#status{padding:7px 0;font-size:14px}
+#sides{margin:16px 0}
+#sides button{padding:17px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+#sides b{font:500 clamp(29px,9vw,42px)/1.4 Georgia,"Noto Serif CJK JP",serif}
+#sides span{color:var(--gold);font-size:18px}#sides small{font-size:15px}
+#compareStatus{font-size:15px;text-align:center}
+#run{font-variant-numeric:tabular-nums}
+@media(max-width:960px){
+ #face{height:clamp(112px,17svh,160px);gap:1px}
+ #glyph{font-size:clamp(55px,18vw,81px)}
+ #answer{padding:8px 0 11px;min-height:71px}
+ #example{font-size:17px}
+ .reading .tutor{height:88px}
+ #card{padding-bottom:12px}
+}

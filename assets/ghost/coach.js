@@ -91,7 +91,7 @@ export function createCoach(node,button,first,paused=false) {
   button.onclick=()=>toggle(!enabled);
   enabled=remembered;label();
   const allowAudio=e=>{
-    if(e.target===button||button.disabled||document.hidden||e.target.closest?.('#mic,#reference,#demo,#camera,#speech,#paper,#voiceToggleBtn,#sound,#answer'))return;
+    if(e.target===button||button.disabled||document.hidden||e.target.closest?.('#mic,#reference,#demo,#camera,#speech,#paper,#voiceToggleBtn,#sound,#answer,[data-study]'))return;
     if(unconfigured&&e.isTrusted){toggle(true);return}
     if(enabled&&ctx?.state==='suspended')ctx.resume().catch(()=>{});
     if(enabled&&!ctx)speak();

@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {Fn, instancedArray, instanceIndex, uniform, float, vec3, vec4, uv, smoothstep, mix, hash, sin, cos} from 'three/tsl';
-import {group, pi, star, lightPool, board, maths, cafe, arcade} from './objects.js';
+import {group, pi, star, lightPool, board, maths, phonics, arcade} from './objects.js';
 
 import {enamel} from '../../arena/ice.js';
 // WebGPU updates the orbital field in storage and renders from that same buffer.
@@ -67,9 +67,9 @@ export async function makeScene(host, key, paused) {
 
   const props=group(scene);
   const {table,last,hint}=board(props,glow);
-  const math=maths(props),english=cafe(props);
+  const math=maths(props),alphabet=phonics(props);
   const extra=arcade(props,enamel(),glow);
-  const sets={go:table,math,lingoa:english,arena:extra.rink,singer:extra.mic,sketch:extra.sketch};
+  const sets={go:table,math,lingua:alphabet.root,arena:extra.rink,singer:extra.mic,sketch:extra.sketch};
   const stars=[[-1.53,1.47,-.12,.19],[1.72,.89,.18,.165],[1.42,1.27,.15,.067],[-1.87,-.23,-.1,.091],[1.59,-.5,0,.078],[-1.13,1.81,0,.074]].map(([x,y,z,s])=>{
     glow(scene,x,y,z-.1,s*5,s*5,0xffc474,.28);
     return star(scene,x,y,z,s);
@@ -117,8 +117,7 @@ export async function makeScene(host, key, paused) {
     hint.scale.setScalar(.82+Math.sin(time*4)*.14);
     math.position.set(0,-1.42+.055*Math.sin(time*2),.4);
     math.rotation.y=.15*Math.sin(time)+yaw*.26;
-    english.rotation.set(.32,-.08+.22*Math.sin(time)+yaw*.34,0);
-    english.position.set(0,-1.5+.05*Math.sin(time*1.62),.4);
+    alphabet.animate(time,yaw);
     props.scale.setScalar(1-.07*pop);
     step(renderer,time,pop);
     renderer.render(scene,camera);

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "LFAI Game",
   "short_name": "LFAI Game",
-  "description": "내 AI와 함께하는 보컬, 바둑, 그림, 링고아 영어, 수학",
+  "description": "내 AI와 함께하는 보컬, 바둑, 그림, 링구아 발음, 수학",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

@@ -16,7 +16,7 @@ test('the five featured subjects agree with navigation, narration and real pages
     assert.ok(statSync(new URL('../'+path,import.meta.url)).size>100,c.id);
     if(c.action)assert.ok(lines[c.cue]);
   }
-  assert.equal(list('어학').length,2);
+  assert.equal(list('어학').length,3);
   assert.deepEqual(list('어학','철자').map(c=>c.id),['lingoa']);
   assert.deepEqual(list('보컬','철자'),[]);
 });

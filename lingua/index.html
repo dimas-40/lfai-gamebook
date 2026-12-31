@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051715">
+<title>LFAI Game · 링구아 발음</title>
+<meta name="description" content="글자를 먼저 소리 내어 읽고, 발음 예시를 듣고, 짧은 말에 도전하세요.">
+<link rel="manifest" href="../manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="../lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="../lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="../lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="../lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="../lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="../lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="../lfai-icons/apple-touch-icon.png?v=lfai29">
+<script type="importmap">
+{"imports":{"three":"../vendor/three/build/three.webgpu.js","three/webgpu":"../vendor/three/build/three.webgpu.js","three/tsl":"../vendor/three/build/three.tsl.js","three/addons/":"../vendor/three/examples/jsm/"}}
+</script>
+<link rel="stylesheet" href="../arena/layout.css">
+<link rel="stylesheet" href="reading.css">
+</head>
+<body>
+<header><a class="brand" href="../#lingua"><span id="seal"><img src="../favicon.svg" alt=""></span>LFAI <i>Game</i></a>
+<nav><button id="map">문자표</button><a href="../#library">전체 수업</a></nav></header>
+<main class="vocal reading">
+  <section class="selection">
+    <div class="kicker">04　/　LINGUA</div>
+    <div class="title"><h1>링구아 <em>발음</em></h1><select id="script" aria-label="문자 선택"></select></div>
+    <p class="intro">눈으로 보고 소리 내어 읽은 다음, 예시 발음과 비교하세요.</p>
+    <div class="picks" role="group" aria-label="읽기 단계">
+      <button data-mode="basic" aria-pressed="true">한 글자</button>
+      <button data-mode="blend" aria-pressed="false">이어 읽기</button>
+      <button data-mode="review" aria-pressed="false">복습</button>
+    </div>
+  </section>
+  <section id="card" data-study aria-label="소리 내어 읽기">
+    <div class="top"><b id="context"></b><span id="counter"></span></div>
+    <progress id="progress" value="0" max="1" aria-label="현재 위치"></progress>
+    <button id="face" aria-label="현재 글자 발음 듣기">
+      <strong id="glyph"></strong>
+      <span id="example"></span>
+    </button>
+    <div id="answer" aria-live="polite">
+      <b id="reading"></b>
+      <span id="note"></span>
+    </div>
+    <div class="audio">
+      <button class="main" id="hear"><span id="playLabel">발음 확인</span>
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v4m4-8v12M12 3v18m5-15v12m4-8v4"/></svg></button>
+      <button id="slow" class="quiet">천천히</button>
+    </div>
+    <div class="actions">
+      <button id="back" aria-label="이전 글자">←</button>
+      <button id="mark" aria-pressed="false">☆ 복습에 담기</button>
+      <button id="next">다음 →</button>
+    </div>
+    <div class="practice">
+      <button id="pair">헷갈리는 소리</button>
+      <button id="run" aria-pressed="false">▶ 5장 연속 읽기</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <aside>
+    <div class="kicker"><i></i> GHOST STUDIO</div>
+    <div class="studio"><div class="tutor"><img src="../assets/ghost/portrait.webp" alt=""></div>
+    <div><p id="line" role="status"></p><button id="listen" aria-pressed="false">안내 듣기</button></div></div>
+    <div class="links"><button id="ask" data-study>내 AI에 물어보기 ↗</button><button id="shuffle" data-study>순서 섞기</button></div>
+    <small id="history"></small>
+    <details><summary>발음 표기와 기록</summary>
+      <p>일본어는 로마자, 나머지 세 언어는 발음 기호를 함께 적었습니다. 한글은 가까운 소리를 알려 주는 힌트입니다. 합성음의 억양이나 길이는 실제 말소리와 다를 수 있어요.</p>
+      <p>마이크는 사용하지 않습니다. 발음을 확인한 카드와 복습 목록만 이 브라우저에 남깁니다.</p>
+      <button id="reset">이 문자 기록 지우기</button>
+    </details>
+  </aside>
+</main>
+<footer><span>LINGUA　/　발음</span><a href="../#lingua">홈으로 ↗</a></footer>
+<dialog id="sheet" data-study>
+ <form method="dialog"><button aria-label="닫기">×</button></form>
+ <h2 id="tableTitle"></h2>
+ <div id="letters"></div>
+</dialog>
+<dialog id="match" data-study>
+ <form method="dialog"><button aria-label="닫기">×</button></form>
+ <h2>헷갈리는 소리</h2>
+ <select id="contrast" aria-label="비교할 글자"></select>
+ <div id="sides"></div>
+ <p id="compareStatus" role="status"></p>
+ <button class="main" id="compare">두 소리 이어 듣기</button>
+</dialog>
+<dialog id="prompt" data-study>
+ <form method="dialog"><button aria-label="닫기">×</button></form>
+ <h2>내 AI와 연습하기</h2>
+ <p>아래 내용을 복사해서 음성을 지원하는 내 AI에게 건네세요.</p>
+ <blockquote id="instruction"></blockquote>
+ <button class="main" id="copy">설명 요청 복사</button>
+ <p id="copyResult" role="status"></p>
+</dialog>
+<script type="module" src="reading.js"></script>
+</body></html>
