@@ -124,10 +124,21 @@ class Handler(BaseHTTPRequestHandler):
             root=(DEFAULT.parent/'stage').resolve()
             path=path[len('lfai-webgl/stage/'):]
         f=(root/path).resolve()
-        if (not f.is_relative_to(root) or f.suffix not in {'.js','.html','.css','.json','.glb','.mp3','.wav','.svg','.webp','.png','.ico','.wasm','.ogg','.bin','.rig','.jpg','.jpeg'} or
+        if (not f.is_relative_to(root) or f.suffix not in {'.mjs','.onnx','.txt','.js','.html','.css','.json','.glb','.mp3','.wav','.svg','.webp','.png','.ico','.wasm','.ogg','.bin','.rig','.jpg','.jpeg'} or
             any(k.startswith('.') for k in f.relative_to(root).parts) or not f.is_file()):return self.send_error(404)
-        self.send(f.read_bytes(),mimetypes.guess_type(str(f))[0] or 'application/octet-stream')
+        types={'.mjs':'text/javascript','.wasm':'application/wasm','.onnx':'application/octet-stream'}
+        self.send(f.read_bytes(),types.get(f.suffix) or mimetypes.guess_type(str(f))[0] or 'application/octet-stream')
     def do_POST(self):
+        if self.path in ('/lingua/ready','/lingua/hear','/lingua/turn'):
+            if (self.headers.get('Host')!=self.server.host or
+                self.headers.get('Origin')!='http://'+self.server.host):
+                return self.send_error(403)
+            import lingua
+            try:result=lingua.handle(self)
+            except (ValueError,TypeError,KeyError,IndexError):return self.send_error(400)
+            except (OSError,subprocess.SubprocessError):return self.send_error(503)
+            if result is not None:self.send(json.dumps(result).encode())
+            return
         if (self.path not in ('/tactics','/talk') or self.headers.get('Host')!=self.server.host or
             self.headers.get('Origin')!='http://'+self.server.host or self.headers.get('X-Ghost')!='arena' or
             self.headers.get_content_type()!='application/json'):return self.send_error(403)

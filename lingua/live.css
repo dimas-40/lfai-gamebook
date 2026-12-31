@@ -1,0 +1,23 @@
+#engine{color:#acd7cb;font:500 13px/1.4 system-ui;letter-spacing:0;margin:0 0 10px}
+#inputLabel{display:block;font-size:14px;color:#b8d8d1;margin:15px 0 5px}
+#answerText{border-radius:14px;background:#061a18;font-size:17px;letter-spacing:0}
+#send,#next{background:var(--mint);color:#062d25;font-weight:710;border:none;border-radius:13px;padding:11px 17px;min-height:46px}
+#send{margin-left:auto}
+#privacy,#storage{display:block;margin-top:10px}
+#hint{color:var(--dim);margin-top:6px}
+#hint summary{color:var(--gold)}
+#sample{margin:7px 0 12px;color:#fff3cf;font:23px/1.35 Georgia,serif}
+#actions{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:12px}
+#later{min-height:46px;color:#bfe3d8;padding:6px 10px}
+#reaction:not(:empty){margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;color:var(--mint);background:#071f1d}
+#footnotes{font-size:14px}
+#storage{margin-top:0}
+@media(max-width:440px){#quiz{padding:16px}.sounds{gap:6px}#answerForm .sounds button{font-size:14px;padding-inline:10px}}
+
+#summary h3{margin:24px 0 0}
+#book{display:grid;gap:14px;list-style:none;padding:0;text-align:left}
+#book li{border-top:1px solid var(--line);padding-top:15px;display:flex;flex-direction:column;gap:10px}
+#book li div{font-size:14px;color:var(--gold)}
+#book button{font:18px/1.35 Georgia,serif;background:#21433c;border-radius:4px 18px 18px 18px;padding:12px 15px;color:#fff;text-align:left;align-self:start;max-width:92%}
+#book button:last-child{align-self:end;background:#c4ecda;color:#092721;border-radius:18px 4px 18px 18px}
+#book button.playing{outline:2px solid var(--gold)}

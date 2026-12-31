@@ -1,3 +1,11 @@
+#play-live{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px 17px;margin:0 0 12px;background:linear-gradient(120deg,#154d43,#14312d);border:1px solid #79cdaf6b;border-radius:16px;color:var(--mint)}
+#play-live b:before{content:'◉';margin-right:9px;color:var(--gold)}
+#play-live span{font-size:14px;color:#e8f7f2}
+.roomLink{display:block;margin:10px 0;text-align:center;color:var(--gold);font-size:15px;padding:6px}
+.scores{padding:8px 0 0}
+.grade{padding:10px 12px;min-height:45px;font-weight:650;color:#ffdd9c;border:1px solid #edc98e6a;border-radius:12px}
+.report:not(:empty){padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#031d19;font-size:15px}
+.report b{color:var(--mint)}.report p{margin-top:5px}
 body{background:radial-gradient(ellipse at 24% 40%,#0e3834 0,transparent 43%),linear-gradient(113deg,#041a17,#051918 56%,#041411);overflow-wrap:anywhere}
 header,footer,main{width:min(92vw,1200px)}
 main{display:grid;align-items:center;grid-template-columns:0.86fr 1.24fr;gap:6%;padding:34px 0}

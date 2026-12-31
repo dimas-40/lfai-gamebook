@@ -2,6 +2,8 @@
 
 [전체 수업](https://dimas-40.github.io/lfai-game/#library) · [링구아 여섯 과목](https://dimas-40.github.io/lfai-game/lingua/) · [발음](https://dimas-40.github.io/lfai-game/lingua/phonics.html) · [영어 철자 연습](https://dimas-40.github.io/lfai-game/lingoa/spelling.html) · [수업 추가 기준](docs/LEARNING.md)
 
+[실전 대화](https://dimas-40.github.io/lfai-game/lingua/live.html#cafe) · [링구아 B2C 조사와 삼성 웹툰 MCP 연결](docs/LINGUA-B2C.md)
+
 [플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-game/arena/) · [보컬](https://dimas-40.github.io/lfai-game/vocal/) · [그림](https://dimas-40.github.io/lfai-game/sketch/)
 
 [홈](https://dimas-40.github.io/lfai-game/) · [바로 두는 19줄 대국](https://dimas-40.github.io/lfai-game/lesson/pair.html?auto=1) · [내 에이전트와 대국](https://dimas-40.github.io/lfai-game/lesson/pair.html) · [개인 수업](https://dimas-40.github.io/lfai-game/lesson/) · [3D 본편](https://dimas-40.github.io/lfai-game/go.html)
@@ -27,7 +29,7 @@
 
 ## 검증 상태
 
-- 대국 규칙, 경기 물리, 작전 입력, 음정, 그림, 안내 음원 등 자동 테스트 44개 통과. `npm test`로 재검증한다.
+- 대국 규칙, 경기 물리, 작전 입력, 음정, 그림, 안내 음원 등 자동 테스트는 `npm test`로 실행한다. 기기 선택과 컷 복구는 `python3 -B tests/lingua-device.py`로 점검한다.
 - 헤드리스 Chrome(WebGPU/SwiftShader)에서는 Dawn readback이 `Instance dropped`로 실패하는 환경 버그를 실측. **headed Chrome(Xvfb)에서는 WebGPU 컴퓨트·영향도·착수·AI가 정상**, 콘솔 오류 0.
 - WebGL2 폴백(`?gl=1`)은 영향도용 WebGPU 컴퓨트를 별도 장치로 연다.
 - 실기기(S25 Ultra Adreno 830) 브라우저 실측은 아직 하지 않았습니다.

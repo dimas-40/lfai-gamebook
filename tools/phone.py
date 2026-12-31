@@ -12,9 +12,16 @@ def report(payload):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('serial',help='already authorized adb serial')
-    p.add_argument('action',choices=['check','arena','vocal','go','home'],default='check',nargs='?')
+    p.add_argument('action',choices=['check','arena','vocal','go','home','lingua'],default='check',nargs='?')
     p.add_argument('--local',action='store_true',help='Use a local instance running on the selected device')
+    p.add_argument('--scene',choices=['cafe','rail','hotel','office'],default='cafe')
     opt=p.parse_args()
+    if opt.action=='lingua':
+        from lingua_device import target
+        state=target(opt.serial,opt.scene,opt.local,True)
+        print(json.dumps(state,ensure_ascii=False))
+        if not state['launched']:raise SystemExit(1)
+        return
     def device(*args):
         return subprocess.check_output(['adb','-s',opt.serial,*args],timeout=12,text=True).strip()
     if device('get-state')!='device':raise SystemExit('ADB 연결과 기기 승인을 확인하세요.')

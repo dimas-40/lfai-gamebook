@@ -1,6 +1,6 @@
 // One short take, scoped to the currently visible question.
 export function practiceAudio(presenter,notice){
-  let audio,lit,objectURL,take,pending,version=0;
+  let audio,lit,objectURL,take,pending,version=0,blob,onSample=()=>{};
   function mute(){
     if(audio){
       audio.onended=null;audio.pause();audio=null;
@@ -10,17 +10,16 @@ export function practiceAudio(presenter,notice){
   }
   function forget(){
     if(objectURL)URL.revokeObjectURL(objectURL);
-    objectURL=null;
+    objectURL=null;blob=null;onSample(null);
   }
   function release(device){
     device.getTracks().forEach(track=>track.stop());
   }
   function stop(){
     if(!take)return;
-    clearInterval(take.timer);
-    if(take.recorder.state!=='inactive')take.recorder.stop();
-    release(take.stream);
-    take=null;
+    const {timer,recorder,stream}=take;
+    take=null;clearInterval(timer);
+    try{if(recorder.state!=='inactive')recorder.stop()}finally{release(stream)}
   }
   function clear(){
     version++;pending=false;stop();forget();mute();notice.textContent='';
@@ -40,7 +39,8 @@ export function practiceAudio(presenter,notice){
       mute();notice.textContent=id?'음원을 열지 못했습니다. 연결을 확인하고 다시 눌러 주세요.':'녹음을 재생할 수 없습니다. 다시 녹음해 주세요.';
     }
   }
-  function setup(button,playback,discard){
+  function setup(button,playback,discard,changed=()=>{}){
+    onSample=changed;
     button.onclick=async()=>{
       if(take){stop();return}
       if(pending)return;
@@ -64,7 +64,8 @@ export function practiceAudio(presenter,notice){
           button.classList.remove('recording');
           button.textContent='다시 녹음';
           if(pieces.length){
-            objectURL=URL.createObjectURL(new Blob(pieces,{type:recorder.mimeType}));
+            blob=new Blob(pieces,{type:recorder.mimeType});
+            objectURL=URL.createObjectURL(blob);onSample(blob);
             playback.hidden=discard.hidden=false;
           }else notice.textContent='소리가 담기지 않았습니다. 다시 녹음해 보세요.';
         };
@@ -90,5 +91,5 @@ export function practiceAudio(presenter,notice){
     playback.onclick=()=>play(playback);
     discard.onclick=()=>{mute();forget();playback.hidden=discard.hidden=true;button.textContent='내 답 녹음';notice.textContent='녹음을 지웠습니다.'};
   }
-  return {play,setup,clear,mute,stop,busy:()=>!!(take||pending)};
+  return {play,setup,clear,mute,stop,sample:()=>blob,busy:()=>!!(take||pending)};
 }

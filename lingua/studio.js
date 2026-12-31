@@ -1,8 +1,10 @@
+import {label,saved} from './rounds.js';
 import {createCoach} from '../assets/ghost/coach.js';
 import {lines} from '../assets/ghost/lines.js';
 import {outcome} from '../assets/ghost/deck.js';
 import {courses,english,link,places,route,lesson,previous,finish,promptFor} from './activities.js';
 import {scenes} from './scenes.js';
+import {pronouncer} from './voice-check.js';
 import {practiceAudio} from './media.js';
 
 const $=id=>document.getElementById(id);
@@ -56,6 +58,8 @@ function menu(){
   $('title').replaceChildren(el('em','Lingua'));
   $('subtitle').textContent='소리부터 한 문장까지';
   document.title='링구아 · LFAI Game';
+  $('play-live').href='live.html#'+place;
+  $('play-live').querySelector('span').textContent=label(place,saved(place))+'　→';
   const scenesDone=english.filter(c=>stats(c.id+'.'+place,c.id).rounds).length;
   $('count').textContent='영어 입문　'+scenesDone+' / 5';
   $('places').replaceChildren(...places.map(p=>{
@@ -138,18 +142,26 @@ function draw(){
     const tools=el('div',null,'sounds'),rec=button('내 답 녹음'),play=button('내 답 듣기'),discard=button('지우기');
     rec.id='record';play.id='playback';discard.id='discard';
     play.hidden=discard.hidden=true;
-    media.setup(rec,play,discard);tools.append(rec,play,discard);
+    let check;
+    media.setup(rec,play,discard,sample=>sample?check?.recorded():check?.reset());
+    tools.append(rec,play,discard);
     problem.append(tools,el('small','선택 녹음 · 최대 15초 · 자기 평가 후 삭제'));
     const reveal=button('답변 예시 보기',()=>{
       if(rec.disabled)return;
       if(media.busy())media.stop();
       reveal.remove();
       problem.append(foreign('p',item.answer,'example'),audioRow(item.example,'예시 듣기'));
+      const compare=button('예시 따라 읽기 채점',null,'grade'),report=el('div',null,'report');
+      report.setAttribute('role','status');
+      check=pronouncer(report,compare,item.example,media.sample);
+      const scoring=el('section',null,'scores');
+      scoring.append(compare,el('small','예시와 똑같이 읽을 때만 사용 · 처음 약 58 MB · 기기 안에서 추정'),report);
+      problem.append(scoring);
       answers.className='self';
       answers.append(button('다시 연습',()=>decide(false)),button('말해 봤어요',()=>decide(true)));
       feedback.textContent='스스로 말해 보고, 더 연습할 표현을 골라 주세요.';
     },'main');
-    reveal.id='reveal';problem.append(reveal);
+    reveal.id='reveal';problem.append(reveal,anchor('이 장면으로 실전 대화 ↗','live.html#'+place,'roomLink'));
     return;
   }
   answers.className='';
@@ -192,6 +204,7 @@ function decide(ok,picked){
     // Show the model answer until the learner moves on.
     $('record').parentElement.remove();
     problem.querySelector('small')?.remove();
+    problem.querySelector('.scores')?.remove();
   }else{
     const result=el('b',ok?'정답입니다.':'정답　'+item.answer);
     feedback.append(result);

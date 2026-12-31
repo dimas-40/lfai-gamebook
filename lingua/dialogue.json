@@ -1,0 +1,90 @@
+{
+  "cafe": [
+    {
+      "question": "What would you like to drink?",
+      "target": "I would like an iced latte, please."
+    },
+    {
+      "question": "What size would you like?",
+      "target": "A small cup, please."
+    },
+    {
+      "question": "Is that for here or to go?",
+      "target": "I will take it to go."
+    },
+    {
+      "question": "Would you like anything else?",
+      "target": "Two chocolate cookies, please."
+    },
+    {
+      "question": "Do you need a receipt?",
+      "target": "Yes, I do. Thank you."
+    }
+  ],
+  "rail": [
+    {
+      "question": "Where are you going?",
+      "target": "I am going to London."
+    },
+    {
+      "question": "How many tickets do you need?",
+      "target": "I need one ticket, please."
+    },
+    {
+      "question": "When would you like to leave?",
+      "target": "I would like to leave before noon."
+    },
+    {
+      "question": "Do you prefer a window seat?",
+      "target": "Yes, I prefer a window seat."
+    },
+    {
+      "question": "Do you have any questions?",
+      "target": "Which platform does the train leave from?"
+    }
+  ],
+  "hotel": [
+    {
+      "question": "Do you have a reservation?",
+      "target": "Yes, the reservation is under Kim."
+    },
+    {
+      "question": "How long are you staying?",
+      "target": "I am staying for two nights."
+    },
+    {
+      "question": "Would you like a quiet room?",
+      "target": "A quiet room would be great."
+    },
+    {
+      "question": "Do you need help with your bags?",
+      "target": "No, thanks. I only have one bag."
+    },
+    {
+      "question": "Would you like a wake-up call?",
+      "target": "Please call me at seven in the morning."
+    }
+  ],
+  "office": [
+    {
+      "question": "Are you free on Friday?",
+      "target": "I am free on Friday afternoon."
+    },
+    {
+      "question": "What time works for you?",
+      "target": "Three works for me."
+    },
+    {
+      "question": "Where should we meet?",
+      "target": "Let's meet in the lobby."
+    },
+    {
+      "question": "Can you bring the report?",
+      "target": "I will bring two copies."
+    },
+    {
+      "question": "Did you send the agenda?",
+      "target": "Yes, I sent it by email this morning."
+    }
+  ]
+}
