@@ -6,6 +6,7 @@ from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 import re
 import subprocess
 
@@ -20,23 +21,39 @@ OBJECTS={
     'office':('금요일 달력','오후 세 시 시계','로비 입구','보고서 두 부','메일 보관함')}
 ANGLES=('정면 상반신','측면 근접','전신','뒤통수 너머','뒷모습 전신')
 def url(scene,local=False):
+    if scene=='train':
+        return ('http://127.0.0.1:17861/' if local else PUBLIC)+'lingua/train/'
     if scene not in TITLES:raise ValueError('unknown scene')
     return (PRIVATE if local else PUBLIC)+'lingua/live.html#'+scene
+
+def adb_failure(error):
+    # Never treat a missing transport as proof that the tablet refused access.
+    if isinstance(error,FileNotFoundError):return 'adb_not_installed'
+    if isinstance(error,subprocess.TimeoutExpired):return 'adb_timeout'
+    if isinstance(error,subprocess.CalledProcessError):
+        detail=str(error.stderr or '').lower()
+        if 'unauthorized' in detail:return 'adb_unauthorized'
+        if 'offline' in detail:return 'adb_offline'
+        if 'not found' in detail or 'no devices' in detail:return 'adb_not_connected'
+    return 'adb_command_failed'
 
 def target(serial,scene,local=False,launch=False):
     address=url(scene,local)
     if not re.fullmatch(r'[a-zA-Z0-9_.:\[\]-]{1,96}',serial) or serial.startswith('-'):
         raise ValueError('explicit device serial required')
+    try:
+        return _inspect(serial,address,local,launch)
+    except (OSError,subprocess.SubprocessError) as error:
+        return dict(ready=False,launched=False,url=address,reason=adb_failure(error))
+
+def _inspect(serial,address,local,launch):
     def adb(*args):
         return subprocess.check_output(['adb','-s',serial,*args],text=True,timeout=12,
-                                       stderr=subprocess.DEVNULL).strip()
-    blocked={'ready':False,'launched':False,'url':address}
-    try:
-        if adb('get-state')!='device':return dict(blocked,reason='not_ready')
-    except FileNotFoundError:
-        return dict(blocked,reason='adb_not_installed')
-    except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
-        return dict(blocked,reason='offline_or_not_authorized')
+                                       stderr=subprocess.PIPE).strip()
+    state=adb('get-state')
+    if state!='device':
+        reason={'unauthorized':'adb_unauthorized','offline':'adb_offline'}.get(state,'not_ready')
+        return dict(ready=False,launched=False,url=address,reason=reason)
     user=adb('shell','am','get-current-user')
     if not user.isdigit():raise RuntimeError('unknown Android user')
     def installed(package):
@@ -48,8 +65,9 @@ def target(serial,scene,local=False,launch=False):
     checks['ready']=checks['chrome'] or checks['internet']
     if local:
         # Check the server on the Android target, never a workstation's own loopback.
+        page=urlsplit(address)
         checks['deviceServer']='200 OK' in adb('shell','sh','-c',
-            "'printf \"GET /lingua/live.html HTTP/1.0\\r\\nHost: 127.0.0.1:17862\\r\\n\\r\\n\" | toybox nc -w 3 127.0.0.1 17862 | head -1'")
+            f"'printf \"GET {page.path} HTTP/1.0\\r\\nHost: {page.netloc}\\r\\n\\r\\n\" | toybox nc -w 3 127.0.0.1 {page.port} | head -1'")
         checks['ready']=checks['ready'] and checks['deviceServer']
     if launch and checks['ready']:
         result=adb('shell','am','start','-W','-a','android.intent.action.VIEW','-d',address)
@@ -57,6 +75,7 @@ def target(serial,scene,local=False,launch=False):
     return checks
 
 def draft(scene,root=None):
+    if scene not in TITLES:raise ValueError('no draft for this scene')
     address=url(scene)
     title=TITLES[scene]
     rows=json.loads((ROOT/'lingua/dialogue.json').read_text())[scene]
@@ -91,10 +110,11 @@ def draft(scene,root=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=('status','open','draft'))
-    parser.add_argument('scene',choices=TITLES)
+    parser.add_argument('scene',choices=(*TITLES,'train'))
     parser.add_argument('--serial')
     parser.add_argument('--local',action='store_true')
     args=parser.parse_args()
+    if args.action=='draft' and args.scene not in TITLES:parser.error('Only dialogue scenes have drafts.')
     if args.action=='draft':result=draft(args.scene)
     elif not args.serial:parser.error('Choose an authorized device with --serial')
     else:result=target(args.serial,args.scene,args.local,args.action=='open')

@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -79,6 +80,30 @@ class DeviceTest(unittest.TestCase):
         self.assertFalse(studio.calls)
         with self.assertRaises(ValueError):target('-a','office')
         with self.assertRaises(ValueError):url('cafe&command=bad')
+    def test_connection_failures(self):
+        for text,expected in [('device unauthorized.', 'adb_unauthorized'),
+                              ('device offline','adb_offline'),
+                              ("device 'test' not found",'adb_not_connected'),
+                              ('unexpected failure','adb_command_failed')]:
+            error=subprocess.CalledProcessError(1,['adb'],stderr='adb: '+text)
+            with patch('lingua_device.subprocess.check_output',side_effect=error) as cmd:
+                result=target('tablet','train',launch=True)
+                self.assertEqual(result['reason'],expected)
+                self.assertFalse(result['launched'] or result['ready'])
+                self.assertEqual(cmd.call_count,1)
+                self.assertNotIn(text,json.dumps(result))
+    def test_timeout_after_connection(self):
+        with patch('lingua_device.subprocess.check_output',side_effect=['device',subprocess.TimeoutExpired('adb',12)]):
+            self.assertEqual(target('tablet','train')['reason'],'adb_timeout')
+    def test_train_status(self):
+        self.assertEqual(url('train'),'https://dimas-40.github.io/lfai-gamebook/lingua/train/')
+        with self.assertRaises(ValueError):draft('train',self.root)
+        with patch('lingua_device.subprocess.check_output',side_effect=['device','0','SM-X716N','package:chrome','','','HTTP/1.0 200 OK']) as cmd:
+            result=target('tablet','train',local=True)
+            self.assertTrue(result['ready'])
+            self.assertFalse(result['launched'])
+            self.assertIn('GET /lingua/train/ HTTP',cmd.call_args.args[0][-1])
+            self.assertIn('127.0.0.1 17861',cmd.call_args.args[0][-1])
     def test_screen_stays_put(self):
         with patch('lingua_device.subprocess.check_output',side_effect=['device','0','package:chrome','','','package:gallery','HTTP/1.0 503']) as adb:
             result=target('tablet','cafe',True,True)
