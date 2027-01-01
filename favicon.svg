@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#064334"/><circle cx="50" cy="50" r="47.5" stroke="#e8c583" fill="none" stroke-width="3"/><path fill="#ffe6af" d="M 50 16 L 50 16 C 56.07513225 16 61 20.92486775 61 27 L 61 45 C 61 51.07513225 56.07513225 56 50 56 L 50 56 C 43.92486775 56 39 51.07513225 39 45 L 39 27 C 39 20.92486775 43.92486775 16 50 16 Z"/><path fill="#ffe6af" d="M 24 46 C 24 40 32 40 32 46 C 32 56 40 64 50 64 C 60 64 68 56 68 46 C 68 40 76 40 76 46 C 76 59 66 70 53 72 L 41 82 C 39 84 37 83 37 80 L 37 69 C 29 65 24 56 24 46 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Gamebook · 웜홀</title>
+  <defs>
+    <radialGradient id="night" cx=".44" cy=".42" r=".68">
+      <stop stop-color="#145c51"/><stop offset=".65" stop-color="#062624"/><stop offset="1" stop-color="#021210"/>
+    </radialGradient>
+    <radialGradient id="well">
+      <stop stop-color="#052826"/><stop offset=".46" stop-color="#000d10"/><stop offset=".69" stop-color="#031717"/><stop offset="1" stop-color="#146155"/>
+    </radialGradient>
+    <linearGradient id="brass" x1=".1" y1="1" x2=".85" y2=".06">
+      <stop stop-color="#683523"/><stop offset=".2" stop-color="#fa9943"/><stop offset=".46" stop-color="#ffdf8c"/>
+      <stop offset=".67" stop-color="#fffddd"/><stop offset=".82" stop-color="#ffe09a"/><stop offset="1" stop-color="#d18039"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1=".45" x2=".85" y2=".95">
+      <stop stop-color="#0e786b"/><stop offset=".28" stop-color="#62f0c8"/><stop offset=".56" stop-color="#defff1"/>
+      <stop offset=".75" stop-color="#63ffdf"/><stop offset="1" stop-color="#138979"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#f79d4c"/><stop offset=".26" stop-color="#fff7bb"/><stop offset=".52" stop-color="#ffffec"/>
+      <stop offset=".73" stop-color="#dcfff3"/><stop offset="1" stop-color="#50eabb"/>
+    </linearGradient>
+    <path id="spark" d="M0-19 Q1-1 15 0 Q1 1 0 19 Q-1 1-15 0 Q-1-1 0-19Z"/>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#night)"/>
+  <g id="portal">
+    <g transform="rotate(-30 128 128)">
+      <circle cx="128" cy="128" r="85" fill="url(#well)"/>
+      <path d="M11 130C76 119 46 42 133 41C207 40 236 129 184 169C208 139 207 100 180 79C146 52 102 66 85 98C69 128 49 133 11 130Z" fill="url(#brass)"/>
+      <path d="M245 126C180 137 210 214 123 215C49 216 20 127 72 87C48 117 49 156 76 177C110 204 154 190 171 158C187 128 207 123 245 126Z" fill="url(#jade)"/>
+      <path d="M42 124C77 104 66 59 120 47C162 37 196 67 201 95" fill="none" stroke="#fffadc" stroke-width="2" opacity=".87"/>
+      <path d="M214 132C179 152 190 197 136 209C94 219 60 189 55 161" fill="none" stroke="#d7fff8" stroke-width="2" opacity=".87"/>
+      <path d="M35 103C67 8 185 12 209 97C185 17 71 18 35 103Z" fill="#eab66c"/>
+      <path d="M221 153C189 248 71 244 47 159C71 239 185 238 221 153Z" fill="#50e0ba"/>
+      <path d="M13 137C55 136 77 126 97 99C114 77 146 72 165 96C141 81 119 96 109 110C81 147 38 142 13 137Z" fill="url(#brass)"/>
+      <path d="M243 119C201 120 179 130 159 157C142 179 110 184 91 160C115 175 137 160 147 146C175 109 218 114 243 119Z" fill="url(#jade)"/>
+      <path d="M12 130C66 127 72 108 87 87C110 54 154 56 177 78C149 59 115 66 96 90C77 115 68 134 12 130ZM244 126C190 129 184 148 169 169C146 202 102 200 79 178C107 197 141 190 160 166C179 141 188 122 244 126Z" fill="url(#beam)"/>
+    </g>
+    <g fill="#fff5ce">
+      <use href="#spark" transform="translate(128 128) scale(1.25)"/>
+      <use href="#spark" transform="translate(52 52) scale(.53)"/>
+      <use href="#spark" transform="translate(204 204) scale(.53)"/>
+    </g>
+  </g>
+</svg>
