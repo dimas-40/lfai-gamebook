@@ -16,3 +16,7 @@
 - 개인판의 [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)와 [whisper.cpp](https://github.com/ggml-org/whisper.cpp)는 별도 설치하며 이 저장소에 해당 가중치를 포함하지 않는다.
 
 직접 작성한 코드에는 루트 `LICENSE`(MIT)를 적용한다. 위 외부 자료의 개별 조건을 유지한다.
+
+## 링구아 01 《런던행 막차》 영어 합성 음성
+
+[영어 대사 원고](lingua/train/script.js)를 Kokoro 0.9.4와 [Kokoro-82M 해당 판](https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987)으로 읽어 [영어 음성 파일 21개](lingua/train/train-voice/)를 제작했다. 역 안내와 역무원, 무용수, 막차 안내에는 bm_george, 나머지 16개에는 af_heart를 사용했다. 속도 설정은 0.91이며 배포본은 24 kHz 모노 MP3다.

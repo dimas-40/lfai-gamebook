@@ -1,5 +1,7 @@
 # LFAI Gamebook Store
 
+**[개발일지 · 2027년 1월 1일](docs/dev-logs/2027-01-01-gamebook.md)** · [런던행 막차 32경로 시각표](docs/dev-logs/2027-01-01/routes.md)
+
 [스토어 홈](https://dimas-40.github.io/lfai-gamebook/) · [파피루스 원작 서가](https://dimas-40.github.io/lfai-gamebook/store/) · **[게임북 출판 원칙과 28권 전환 기록](docs/GAMEBOOK-STORE.md)**
 
 휴대전화로 한 권을 열고 직접 선택해 본다. 파피루스의 공개 원작 28권을 바탕으로 권마다 두 가지 선택과 그 결과를 썼다. 각 권은 고유 주소와 판 번호를 가진다. 기존 수업과 AI 대국도 같은 곳에서 실행한다.
