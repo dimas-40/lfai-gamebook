@@ -5,6 +5,7 @@ export const library=[
   {id:'sketch',group:'그림',name:'한 줄로 그리기',goal:'시범 선과의 차이, 가장 어긋난 위치',href:'sketch/',action:'그림 시작',headline:'한 획씩.',cue:'sketch'},
   {id:'lingua',group:'어학',name:'링구아',goal:'원하는 장면에서 여섯 과목 연습',href:'lingua/',action:'링구아 열기',headline:'한마디씩.',cue:'lingua'},
   {id:'math',group:'수학',name:'등식의 균형 맞추기',goal:'일차방정식을 풀고 답을 대입해 검산',href:'lesson/#math',action:'함께 풀기',headline:'한 줄씩.',cue:'math'},
+  {id:'train',group:'어학',name:'런던행 막차',goal:'링구아 영어 게임북 · 대답에 따라 달라지는 세 결말',href:'lingua/train/',cue:'english'},
   {id:'phonics',group:'어학',name:'링구아 발음',goal:'히라가나·가타카나·키릴 문자·라틴 문자·그리스 문자 읽기',href:'lingua/phonics.html',cue:'phonics'},
   {id:'listening',group:'어학',name:'링구아 듣기',goal:'영어 음성을 듣고 뜻 고르기',href:'lingua/#listening',cue:'listening'},
   {id:'speaking',group:'어학',name:'링구아 회화',goal:'상대에게 대답하고 내 목소리와 영어 예시 비교',href:'lingua/#speaking',cue:'speaking'},

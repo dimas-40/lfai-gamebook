@@ -4,6 +4,10 @@
 
 휴대전화로 한 권을 열고 직접 선택해 본다. 파피루스의 공개 원작 28권을 바탕으로 권마다 두 가지 선택과 그 결과를 썼다. 각 권은 고유 주소와 판 번호를 가진다. 기존 수업과 AI 대국도 같은 곳에서 실행한다.
 
+## [링구아 01 《런던행 막차》](https://dimas-40.github.io/lfai-gamebook/lingua/train/)
+
+막차가 떠나기까지 12분. 카페에서 누군가 놓고 간 《탱고의 첫걸음》을 발견했다. 영어 다섯 마디로 세 가지 결말을 찾아보고, 어려웠던 대사를 내 목소리로 다시 연습한다. [제작 기록과 검사 방법](docs/LINGUA-LAST-TRAIN.md)
+
 ## 내 AI와 배우는 게임
 
 [전체 수업](https://dimas-40.github.io/lfai-gamebook/#library) · [링구아 여섯 과목](https://dimas-40.github.io/lfai-gamebook/lingua/) · [발음](https://dimas-40.github.io/lfai-gamebook/lingua/phonics.html) · [영어 철자 연습](https://dimas-40.github.io/lfai-gamebook/lingoa/spelling.html) · [수업 추가 기준](docs/LEARNING.md)

@@ -89,3 +89,7 @@
 저장소는 `dimas-40/go`에서 `lfai-ghost`, `lfai-game`을 거쳐 `dimas-40/lfai-gamebook`으로 이어진다. [직전 수업판](https://github.com/dimas-40/lfai-gamebook/commit/f741344)을 보존한다. 게임북 초판에는 스토어 명칭, 원작 연결, 분류별 서가, 권별 진도와 재방문 기능이 들어갔다.
 
 권을 추가하거나 개정할 때 [권별 데이터](../store/books.js)와 위 대조표를 함께 갱신한다. `npm test`에서 권호 중복, 장면 누락과 원작 링크 일치를 확인한다. 사이트 전체를 배포한 뒤 해당 권의 직접 주소, 새로고침, 다른 권의 기존 선택, 원작 링크를 재확인한다.
+
+## 6. 첫 번째 연계 작품 《런던행 막차》
+
+[서가 02권](https://dimas-40.github.io/lfai-gamebook/store/#v02)의 책이 역 안 카페에 놓인다는 설정으로 [링구아 영어 게임북 01](https://dimas-40.github.io/lfai-gamebook/lingua/train/)을 발행했다. 탱고 수업의 한 장면을 보존하고, 같은 소재로 다섯 장의 영어 대화를 따로 썼다. 결말에서 독자는 다시 서가로 돌아갈 수 있다. [대본, 게임 규칙과 재현 방법](LINGUA-LAST-TRAIN.md)을 기록했다.

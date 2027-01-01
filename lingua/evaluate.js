@@ -4,7 +4,8 @@ import {evidence} from './voice-check.js';
 self.onmessage=async({data:{reference,pcm}})=>{
   let scorer;
   try{
-    const target=(await (await fetch('./targets.json')).json())[reference];
+    const file=/^train-r[0-4][01]$/.test(reference)?'./train/train-targets.json':'./targets.json';
+    const target=(await (await fetch(file)).json())[reference];
     if(!target)throw Error();
     // Cache only fixed model assets. No recordings are stored or posted.
     const path=name=>new URL('../vendor/pronunciada/'+name,import.meta.url).href;

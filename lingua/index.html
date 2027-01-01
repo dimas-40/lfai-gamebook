@@ -26,6 +26,8 @@
   if (/^#(hira|kata|ru|la|el|phonics)$/.test(location.hash))
     location.replace('phonics.html'+(location.hash==='#phonics'?'':location.hash));
 </script>
+<link rel="stylesheet" href="../lingua/train/invite.css">
+<script type="module" src="../lingua/train/invite.js"></script>
 </head>
 <body>
 <header data-study>
@@ -49,6 +51,7 @@
     </div>
   </section>
   <section id="school" aria-label="과목 고르기" data-study>
+    <a id="premiere" href="train/"><span><small>링구아 01　/　영어 게임북</small><b>런던행 막차</b></span><em>첫 장 열기 →</em></a>
     <div class="row"><h2>오늘의 장면</h2><span id="count"></span></div>
     <div id="places" role="group" aria-label="영어 연습 장면"></div>
     <a id="play-live" href="live.html#cafe"><b>실전 대화</b><span>나의 다섯 마디　→</span></a>

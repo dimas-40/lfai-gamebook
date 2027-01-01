@@ -57,6 +57,7 @@ function openBook(move=false){
   $('meta').textContent=num+'권　/　'+b.theme+'　·　게임북 '+b.edition+'판';
   $('name').textContent=b.title;
   $('no').textContent=num;
+  $('premiere').hidden=b.id!=='v02';
   $('source').href=$('cover').href=b.source;
   $('cover').ariaLabel=b.title+' 원작 소개 열기';
   $('title').textContent=b.game;

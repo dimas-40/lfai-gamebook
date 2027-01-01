@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051715">
+<title>런던행 막차 · 링구아 01 · LFAI Gamebook</title>
+<meta name="description" content="출발까지 12분. 영어 다섯 마디로 런던행 막차에 도전하는 선택형 게임북.">
+<link rel="manifest" href="../../manifest.json?v=lfai29">
+<link rel="icon" type="image/x-icon" href="../../favicon.ico?v=lfai29">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg?v=lfai29">
+<link rel="icon" type="image/png" sizes="16x16" href="../../lfai-icons/favicon-16.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="32x32" href="../../lfai-icons/favicon-32.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="48x48" href="../../lfai-icons/favicon-48.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="96x96" href="../../lfai-icons/mark-96.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="192x192" href="../../lfai-icons/icon-192.png?v=lfai29">
+<link rel="icon" type="image/png" sizes="512x512" href="../../lfai-icons/icon-512.png?v=lfai29">
+<link rel="apple-touch-icon" sizes="180x180" href="../../lfai-icons/apple-touch-icon.png?v=lfai29">
+<script type="importmap">
+{"imports":{"three":"../../vendor/three/build/three.webgpu.js","three/webgpu":"../../vendor/three/build/three.webgpu.js","three/tsl":"../../vendor/three/build/three.tsl.js","three/addons/":"../../vendor/three/examples/jsm/"}}
+</script>
+<link rel="stylesheet" href="journey.css">
+</head>
+<body data-study>
+<header>
+  <a href="../../" class="brand"><span id="seal"><img src="../../favicon.svg" width="36" height="36" alt=""></span>LFAI <i>Gamebook</i></a>
+  <nav><a href="../">링구아</a><a href="../../store/#v02">원작 서가 ↗</a></nav>
+</header>
+<main>
+  <section id="set" aria-label="런던행 막차">
+    <div id="art" aria-hidden="true"><canvas id="night"></canvas><div id="model"></div></div>
+    <div class="marquee">
+      <span>LINGUA　/　01</span><h1>런던행 막차</h1>
+      <i lang="en">The Last Train</i>
+    </div>
+    <div class="clock"><span id="time">20:48</span><small id="left">출발 12분 전</small></div>
+    <button id="pause" aria-pressed="false" aria-label="배경 일시 정지">Ⅱ</button>
+    <div id="companion">
+      <div class="tutor"><img src="../../assets/ghost/portrait.webp" alt=""></div>
+      <button type="button" id="listen">안내 듣기</button>
+    </div>
+    <span id="platform">LONDON　·　21:00</span>
+  </section>
+  <section id="desk" aria-label="대화와 선택">
+    <div id="progress" role="img" aria-label="5장 중 첫 장"></div>
+    <div class="section"><span id="chapter"></span><button id="restart" hidden>처음부터</button></div>
+    <h2 id="name" tabindex="-1"></h2>
+    <p id="goal"></p>
+    <div id="exchange">
+      <div id="speech">
+        <small id="who"></small>
+        <p id="call" lang="en"></p>
+        <p id="subtitle" hidden></p>
+        <div class="transport">
+          <button id="hear">▶ 듣기</button><button id="slow">느리게</button><button id="translate" aria-expanded="false">뜻 보기</button>
+        </div>
+      </div>
+      <div id="options"></div>
+      <section id="work" hidden>
+        <div class="section"><b id="aim"></b><button id="change">선택 변경</button></div>
+        <p id="task"></p>
+        <div id="answer" lang="en" aria-live="polite"></div>
+        <div id="parts"></div>
+        <div class="transport" id="aid"><button id="hint">힌트 듣기</button><button id="reveal">정답 보기</button></div>
+        <p id="note" role="status"></p>
+        <div id="finish" hidden>
+          <div class="transport"><button id="example">▶ 내 대사 듣기</button><button id="save" aria-pressed="false">복습에 담기</button></div>
+          <details id="practice">
+            <summary>내 목소리로 읽고 발음 비교</summary>
+            <div class="transport"><button id="mic">내 답 녹음</button><button id="mine" hidden>다시 듣기</button><button id="discard" hidden>지우기</button></div>
+            <p id="audioNote" role="status"></p>
+            <button id="grade">예시와 비교하기</button>
+            <small>선택 녹음 최대 15초 · 첫 분석 약 58 MB · 기기 안에서만 처리</small>
+            <div id="report" role="status"></div>
+          </details>
+          <button id="advance" class="primary">다음 장면 →</button>
+        </div>
+      </section>
+    </div>
+    <section id="final" hidden>
+      <p id="epilogue"></p>
+      <button id="farewell"></button>
+      <div id="album"></div><p id="advice"></p>
+      <button class="primary" id="retry">어려웠던 표현 연습</button>
+      <button id="alternate">다른 길로 다시 시작 →</button>
+      <details id="recap"><summary>내 여정 다시 듣기</summary><div id="log"></div></details>
+      <details id="personal">
+        <summary>내 AI와 대화 이어가기</summary>
+        <p>이번 여정과 복습할 표현을 담았어요. 녹음은 포함되지 않아요. 복사해서 평소 쓰는 AI에 직접 붙여 넣으세요.</p>
+        <textarea id="prompt" rows="6" readonly aria-label="내 AI에 전달할 연습 대본"></textarea>
+        <button id="copy">연습 대본 복사</button>
+        <p id="copied" role="status"></p>
+      </details>
+      <a id="inspired" href="../../store/#v02">책 속의 책 · 탱고의 첫걸음 ↗</a>
+    </section>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<footer><span id="storage">선택과 복습 목록, 발견한 결말은 이 기기에 저장합니다.</span><a href="../live.html#rail">역에서 실전 대화 ↗</a></footer>
+<script type="module" src="play.js"></script>
+</body></html>
