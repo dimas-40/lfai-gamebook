@@ -4,6 +4,10 @@
 
 [스토어 홈](https://dimas-40.github.io/lfai-gamebook/) · [파피루스 원작 서가](https://dimas-40.github.io/lfai-gamebook/store/) · **[게임북 출판 원칙과 28권 전환 기록](docs/GAMEBOOK-STORE.md)**
 
+## [19줄 해설 바둑 · 흑돌부터 두기](https://dimas-40.github.io/lfai-gamebook/lesson/pair.html?auto=1)
+
+휴대전화에서 무료로 대국하고 매 수 해설을 읽는다. 기본 상대는 기기에서 계산한다. [단수 연습](https://dimas-40.github.io/lfai-gamebook/lesson/#go) · [내 AI와 두기](https://dimas-40.github.io/lfai-gamebook/lesson/pair.html) · [3D 대국과 기보 복기](https://dimas-40.github.io/lfai-gamebook/go.html) · [실행과 기보 호환성](docs/ARCADE.md)
+
 휴대전화로 한 권을 열고 직접 선택해 본다. 파피루스의 공개 원작 28권을 바탕으로 권마다 두 가지 선택과 그 결과를 썼다. 각 권은 고유 주소와 판 번호를 가진다. 기존 수업과 AI 대국도 같은 곳에서 실행한다.
 
 ## [링구아 01 《런던행 막차》](https://dimas-40.github.io/lfai-gamebook/lingua/train/)
@@ -16,9 +20,8 @@
 
 [실전 대화](https://dimas-40.github.io/lfai-gamebook/lingua/live.html#cafe) · [링구아 B2C 조사와 삼성 웹툰 MCP 연결](docs/LINGUA-B2C.md)
 
-[플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [에어하키](https://dimas-40.github.io/lfai-gamebook/arena/) · [보컬](https://dimas-40.github.io/lfai-gamebook/vocal/) · [그림](https://dimas-40.github.io/lfai-gamebook/sketch/)
+[플랫폼 구상](docs/GHOST-PLATFORM.md) · [실행 방법](docs/ARCADE.md) · [보컬](https://dimas-40.github.io/lfai-gamebook/vocal/) · [그림](https://dimas-40.github.io/lfai-gamebook/sketch/)
 
-[홈](https://dimas-40.github.io/lfai-gamebook/) · [바로 두는 19줄 대국](https://dimas-40.github.io/lfai-gamebook/lesson/pair.html?auto=1) · [내 에이전트와 대국](https://dimas-40.github.io/lfai-gamebook/lesson/pair.html) · [개인 수업](https://dimas-40.github.io/lfai-gamebook/lesson/) · [3D 본편](https://dimas-40.github.io/lfai-gamebook/go.html)
 
 - **내 에이전트**에서 본인의 Codex나 Claude에 판을 직접 건네고 받은 한 수를 적용한다. 계정과 비밀번호를 받지 않는다. 프로그램에서 구독 세션을 자동 호출하지 않는다.
 - **바로 두는 AI**는 기기의 경량 엔진이 응수한다. 개인 수업의 설명은 과목별 규칙, 미리 작성한 문장과 합성 음성을 사용한다.

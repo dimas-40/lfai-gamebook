@@ -205,3 +205,36 @@ test("normal AI search returns within a budget", () => {
   assert.ok(elapsed < 800, `AI took ${elapsed}ms`);
   assert.ok((res.totalVisits ?? 0) >= 0);
 });
+
+test("SGF FF4 uses every letter, including i, for every intersection", () => {
+  for (const size of [9, 13, 19]) {
+    const game = new GoEngine(size);
+    for (let point = 0; point < size * size; point++) {
+      const col = point % size;
+      const row = Math.floor(point / size);
+      const expected = String.fromCharCode(97 + col, 97 + row);
+      assert.ok(game.play(point).ok);
+      const sgf = game.toSGF();
+      assert.ok(sgf.endsWith(';B[' + expected + '])'));
+      assert.equal(GoEngine.fromSGF(sgf).lastMove, point);
+      game.undo();
+    }
+  }
+});
+
+test("D4, J9 and T1 use standard SGF coordinates and both passes load", () => {
+  const game = GoEngine.fromSGF('(;FF[4]SZ[19];B[dp];W[ik];B[ss];W[tt];B[])');
+  for (const [point, stone] of [['D4',BLACK],['J9',WHITE],['T1',BLACK]]) {
+    assert.equal(game.board[coordIndex(point,19)],stone);
+  }
+  assert.ok(game.gameOver);
+  assert.throws(()=>GoEngine.fromSGF('(;SZ[19];B[ta])'), /bad point/);
+});
+
+test("version 1 records keep their original corner and can be re-exported", () => {
+  const game = GoEngine.fromSGF('(;GM[1]FF[4]CA[UTF-8]AP[parksy-go:1]SZ[19];B[dq];W[tt];B[])');
+  assert.equal(game.board[coordIndex('D4',19)], BLACK);
+  assert.equal(game.board[coordIndex('T1',19)], WHITE);
+  assert.ok(game.toSGF().endsWith(';B[dp];W[ss];B[])'));
+  assert.deepEqual(GoEngine.fromSGF(game.toSGF()).board, game.board);
+});

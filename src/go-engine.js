@@ -7,6 +7,9 @@ export const BLACK = 1;
 export const WHITE = 2;
 export const LETTERS = "ABCDEFGHJKLMNOPQRST"; // 바둑 좌표는 I를 쓰지 않는다
 
+// SGF uses contiguous letters from the upper left. Display coordinates skip I.
+const SGF_LETTERS = "abcdefghijklmnopqrs";
+
 export const opponent = (c) => (c === BLACK ? WHITE : BLACK);
 
 export function coordName(idx, size) {
@@ -471,7 +474,7 @@ export class GoEngine {
       "GM[1]",
       "FF[4]",
       "CA[UTF-8]",
-      "AP[parksy-go:1]",
+      "AP[parksy-go:2]",
       `SZ[${this.size}]`,
       `KM[${this.komi}]`,
       `RU[${this.rules === "chinese" ? "Chinese" : "Japanese"}]`,
@@ -490,7 +493,7 @@ export class GoEngine {
       else {
         const x = idx % this.size;
         const y = (idx / this.size) | 0;
-        sgf += `;${c}[${LETTERS[x].toLowerCase()}${LETTERS[y].toLowerCase()}]`;
+        sgf += `;${c}[${SGF_LETTERS[x]}${SGF_LETTERS[y]}]`;
       }
     }
     return sgf + ")";
@@ -502,19 +505,22 @@ export class GoEngine {
     const komi = Number(/KM\[([\d.]+)\]/.exec(text)?.[1] || 6.5);
     const rules = /RU\[(Japanese|Korean|AGA)\]/i.test(text) ? "japanese" : "chinese";
     const e = new GoEngine(size, { komi, rules });
-    const re = /;([BW])\[([a-s]{0,2})\]/g;
+    // Version 1 mistakenly used display letters, including tt for T1.
+    const legacy = /AP\[parksy-go:1\]/.test(text.split(";", 3)[1] || "");
+    const alphabet = legacy ? LETTERS.toLowerCase() : SGF_LETTERS;
+    const re = /;\s*([BW])\[([^\]]*)\]/g;
     let m;
     while ((m = re.exec(text))) {
       const color = m[1] === "B" ? BLACK : WHITE;
       if (color !== e.turn) throw new Error(`SGF turn mismatch at move ${e.moveNumber + 1}`);
       const xy = m[2];
-      if (!xy || xy === "tt") {
+      if (!xy || (!legacy && xy === "tt")) {
         const r = e.pass();
         if (!r.ok) throw new Error(`SGF pass rejected: ${r.reason}`);
       } else {
-        const x = LETTERS.toLowerCase().indexOf(xy[0]);
-        const y = LETTERS.toLowerCase().indexOf(xy[1]);
-        if (x < 0 || y < 0 || x >= size || y >= size) throw new Error(`SGF bad point: ${xy}`);
+        const x = alphabet.indexOf(xy[0]);
+        const y = alphabet.indexOf(xy[1]);
+        if (xy.length !== 2 || x < 0 || y < 0 || x >= size || y >= size) throw new Error(`SGF bad point: ${xy}`);
         const r = e.play(y * size + x);
         if (!r.ok) throw new Error(`SGF move rejected at ${e.moveNumber + 1}: ${r.reason}`);
       }

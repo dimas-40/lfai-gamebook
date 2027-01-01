@@ -121,30 +121,11 @@ export function cafe(parent) {
   return model;
 }
 
-// A miniature of the playable rink. The actor stays on the centre line.
-export function arcade(parent,ice,glow) {
-  const rink=group(parent),mic=group(parent);
+export function practiceProps(parent) {
+  const mic=group(parent);
   function brick(host,w,h,d,x,y,z,mat){
     return mesh(host,new T.BoxGeometry(w,h,d),mat,x,y,z);
   }
-  brick(rink,3.88,.16,2.53,0,-.12,0,onyx);
-  brick(rink,3.9,.03,2.56,0,-.115,0,brass);
-  const map=new T.CanvasTexture(ice);map.colorSpace=T.SRGBColorSpace;
-  const field=mesh(rink,new T.PlaneGeometry(2.45,3.78),new T.MeshBasicMaterial({map}));
-  field.rotation.set(-pi/2,0,pi/2);
-  for(const side of [-1,1]){
-    const tone=side<0?0x80ffdf:0xff8854,accent=basic(tone),pos=side*1.28;
-    brick(rink,3.85,.055,.038,0,.02,side*1.23,brass);
-    brick(rink,.06,.055,2.46,1.91*side,.03,0,accent);
-    const hand=group(rink);hand.position.set(pos,0,.08);
-    mesh(hand,new T.CylinderGeometry(.17,.19,.085,42),onyx,0,.055,0);
-    mesh(hand,new T.CylinderGeometry(.186,.186,.025,42),accent,0,.06,0);
-    mesh(hand,new T.CylinderGeometry(.086,.112,.134,32),surface(tone,.23,.48),0,.154,0);
-    orb(hand,brass,0,.214,0,.1,.04,.1);
-    glow(hand,0,.064,0,.8,.39,tone,.47);
-  }
-  const puck=mesh(rink,new T.CylinderGeometry(.094,.1,.061,36),brass,0,.042,.55);
-  glow(puck,0,.03,0,.47,.34,0xffd494,.48);
   const disc=(r,y,h,mat)=>mesh(mic,new T.CylinderGeometry(r,r,h,80),mat,0,y,0);
   disc(1.47,-.13,.19,onyx);disc(1.485,-.085,.036,brass);
   const bars=[];
@@ -162,12 +143,10 @@ export function arcade(parent,ice,glow) {
   mesh(pen,new T.CylinderGeometry(.066,.066,.9,6),brass,0,.58,0);
   mesh(pen,new T.CylinderGeometry(.066,.005,.18,12),onyx,0,.09,0);
   pen.rotation.z=-.65;
-  return {rink,mic,sketch,animate(t,yaw){
+  return {mic,sketch,animate(t,yaw){
     sketch.position.y=-1.28;sketch.rotation.set(.49,-.2+yaw*.2,0);
     const part=.5+.5*Math.sin(t*1.27);
     ink.geometry.setDrawRange(0,Math.ceil(part*72)*36);pen.position.copy(stroke.getPointAt(part));
-    rink.position.set(0,-1.28,0);rink.rotation.set(.42,-.29+.07*Math.sin(t)+yaw*.24,0);
-    puck.position.x=Math.sin(t*1.67)*1.15;puck.position.z=.72+.25*Math.sin(t*3.34);
     mic.position.y=-1.28;mic.rotation.set(.36,t*.15+yaw*.3,0);
     bars.forEach((b,i)=>{b.scale.y=.64+2.5*(.5+.5*Math.sin(t*3+i*.49));b.position.y=b.scale.y*.06});
   }};

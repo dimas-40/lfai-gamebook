@@ -12,7 +12,7 @@ def report(payload):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('serial',help='already authorized adb serial')
-    p.add_argument('action',choices=['check','arena','vocal','go','home','lingua','train'],default='check',nargs='?')
+    p.add_argument('action',choices=['check','vocal','go','home','lingua','train'],default='check',nargs='?')
     p.add_argument('--local',action='store_true',help='Use a local instance running on the selected device')
     p.add_argument('--scene',choices=['cafe','rail','hotel','office'],default='cafe')
     opt=p.parse_args()
@@ -31,6 +31,6 @@ def main():
         print(json.dumps({'model':device('shell','getprop','ro.product.model'),'graphics':cards},ensure_ascii=False))
         return
     root='http://127.0.0.1:17861/' if opt.local else 'https://dimas-40.github.io/lfai-gamebook/'
-    page={'arena':'arena/','vocal':'vocal/','go':'lesson/pair.html?auto=1','home':'','train':'lingua/train/'}[opt.action]
+    page={'vocal':'vocal/','go':'lesson/pair.html?auto=1','home':'','train':'lingua/train/'}[opt.action]
     print(device('shell','am','start','-a','android.intent.action.VIEW','-d',root+page))
 if __name__=='__main__':main()

@@ -3,7 +3,7 @@ import { articulation } from './diction.js';
 import { lines } from './lines.js';
 
 const channels=['jawOpen','mouthFunnel','mouthStretch_L','mouthStretch_R','mouthPress_L','mouthPress_R','mouthSmile_L','mouthSmile_R','browInnerUp_L','browInnerUp_R'];
-const actions={go:'present', math:'offer', english:'welcome', save:'agree', retry:'wonder', fixed:'agree', pair:'welcome', arena:'welcome', won:'bow', lost:'agree',wallShot:'wonder',getPoint:'agree',vs:'offer',doubles:'offer',rally:'wonder'};
+const actions={go:'present', math:'offer', english:'welcome', save:'agree', retry:'wonder', fixed:'agree', pair:'welcome'};
 export function createCoach(node,button,first,paused=false) {
   const setting='lfai.ghost.narrator';
   let remembered=false,unconfigured=true;
@@ -91,7 +91,7 @@ export function createCoach(node,button,first,paused=false) {
   button.onclick=()=>toggle(!enabled);
   enabled=remembered;label();
   const allowAudio=e=>{
-    if(e.target===button||button.disabled||document.hidden||e.target.closest?.('#mic,#reference,#demo,#camera,#speech,#paper,#voiceToggleBtn,#sound,#answer,[data-study]'))return;
+    if(e.target===button||button.disabled||document.hidden||e.target.closest?.('#mic,#reference,#demo,#speech,#paper,#voiceToggleBtn,#sound,#answer,[data-study]'))return;
     if(unconfigured&&e.isTrusted){toggle(true);return}
     if(enabled&&ctx?.state==='suspended')ctx.resume().catch(()=>{});
     if(enabled&&!ctx)speak();
@@ -116,7 +116,7 @@ export function createCoach(node,button,first,paused=false) {
         delete node.dataset.floating;return;
       }
       const width=62,height=88;
-      const obstacles=Array.from(document.querySelectorAll('button:not(.cell),select,input,textarea,a,#rink,#stage,#paper,#graph')).map(n=>n.getBoundingClientRect());
+      const obstacles=Array.from(document.querySelectorAll('button:not(.cell),select,input,textarea,a,#stage,#paper,#graph')).map(n=>n.getBoundingClientRect());
       const options=[[innerWidth-width-7,innerHeight-height-6],[6,innerHeight-height-6],[innerWidth-width-7,7],[6,7],[innerWidth-width-7,innerHeight*.36],[6,innerHeight*.36]];
       const occupied=([x,y])=>obstacles.reduce((a,b)=>a+Math.max(0,Math.min(b.right,x+width)-Math.max(b.left,x))*Math.max(0,Math.min(b.bottom,y+height)-Math.max(b.top,y)),0);
       const [x,y]=options.sort((a,b)=>occupied(a)-occupied(b))[0];

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "LFAI Gamebook Store",
   "short_name": "LFAI Gamebook",
-  "description": "파피루스 원작 서가와 내 AI로 함께하는 다섯 분야의 수업",
+  "description": "내 AI와 한 수씩 배우는 바둑, 다섯 분야의 수업과 파피루스 원작 서가",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
