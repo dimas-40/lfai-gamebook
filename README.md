@@ -1,6 +1,6 @@
 # LFAI Gamebook Store
 
-**[개발일지 · 2027년 1월 1일](docs/dev-logs/2027-01-01-gamebook.md)** · **[Tab S9 실기기 시험과 화면 수정](docs/dev-logs/2027-01-01-tab-s9.md)** · [런던행 막차 32경로 시각표](docs/dev-logs/2027-01-01/routes.md)
+**[개발일지 전체 목차](docs/dev-logs/README.md)** · **[바둑 우선과 무료 공개 · 2027년 1월 1일](docs/dev-logs/2027-01-01-go.md)** · **[Tab S9 실기기 시험과 화면 수정](docs/dev-logs/2027-01-01-tab-s9.md)** · [런던행 막차 32경로 시각표](docs/dev-logs/2027-01-01/routes.md)
 
 [스토어 홈](https://dimas-40.github.io/lfai-gamebook/) · [파피루스 원작 서가](https://dimas-40.github.io/lfai-gamebook/store/) · **[게임북 출판 원칙과 28권 전환 기록](docs/GAMEBOOK-STORE.md)**
 
